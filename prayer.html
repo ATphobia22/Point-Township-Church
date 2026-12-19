@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#172d27">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/church-icon.svg" type="image/svg+xml">
 <meta name="description" content="A place to pause, pray, and share a prayer request with Point Township Church of the Nazarene.">
 <title>Prayer & Prayer Requests | Point Township Church</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -81,6 +83,7 @@ document.getElementById('copy-prayer').addEventListener('click', async () => {
 });
 updateChurchClock();
 window.setInterval(updateChurchClock, 1000);
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(error=>console.warn("Offline cache unavailable",error)));
 </script>
 </body>
 </html>
