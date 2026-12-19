@@ -26,6 +26,7 @@ requireText(index, [
 
 assert.ok(!index.includes('id="giving"'), "The homepage must not contain a giving section.");
 assert.ok(!index.includes('href="#giving"'), "The homepage must not link to a giving section.");
+assert.ok(!/\\bgiving\\b/i.test(index), "The homepage must contain no giving references or features.");
 assert.ok(index.includes("America/Chicago"), "The homepage clock must use the church's Central time zone.");
 assert.ok(/setInterval\(updateChurchClock,\s*1000\)/.test(index), "The homepage clock must refresh every second.");
 assert.ok(index.includes("plugins/page.php"), "The Facebook page timeline integration must remain present.");
