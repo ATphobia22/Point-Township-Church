@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import json
+import sqlite3
+import tempfile
+import unittest
+from pathlib import Path
+
+from build_database import build_database, is_facebook_video_url
+
+
+class ChurchDatabaseTests(unittest.TestCase):
+    def test_facebook_embed_urls_must_be_real_video_permalink_shapes(self) -> None:
+        self.assertTrue(is_facebook_video_url("https://www.facebook.com/pointtownship/videos/123456789/"))
+        self.assertTrue(is_facebook_video_url("https://www.facebook.com/watch/?v=123456789"))
+        self.assertTrue(is_facebook_video_url("https://fb.watch/abcDEF12/"))
+        self.assertFalse(is_facebook_video_url("https://www.facebook.com/profile.php?id=100090267905359"))
+        self.assertFalse(is_facebook_video_url("http://www.facebook.com/watch/?v=123456789"))
+        self.assertFalse(is_facebook_video_url("https://example.com/watch/?v=123456789"))
+
+    def test_only_verified_and_consented_public_content_enters_database(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "source.json"
+            output = root / "data" / "church.sqlite"
+            fixture = {
+                "facebook_page_url": "https://www.facebook.com/profile.php?id=100090267905359",
+                "facebook_live_video_url": "",
+                "current_pastor_name": "Rev. Bryan Thompson",
+                "events": [
+                    {"title": "Verified Event", "date": "2026-12-25", "status": "published", "verified_by_church": True},
+                    {"title": "Unverified Event", "date": "2026-12-26", "status": "published", "verified_by_church": False},
+                ],
+                "sermons": [
+                    {"title": "Approved Message", "media_url": "https://example.org/message.mp3", "approved": True},
+                    {"title": "Unapproved Message", "media_url": "https://example.org/private.mp3", "approved": False},
+                ],
+                "facebook_media": [
+                    {"title": "Approved Live Replay", "video_url": "https://www.facebook.com/pointtownship/videos/123456789/", "media_type": "live_replay", "approved": True, "verified_by_church": True},
+                    {"title": "Unverified Live Replay", "video_url": "https://www.facebook.com/pointtownship/videos/123456790/", "media_type": "live_replay", "approved": True, "verified_by_church": False},
+                    {"title": "Page Link Is Not A Video", "video_url": "https://www.facebook.com/profile.php?id=100090267905359", "media_type": "video", "approved": True, "verified_by_church": True},
+                ],
+                "testimonies": [
+                    {"title": "Grace in a hard season", "body": "A public approved testimony.", "display_name": "Church family", "status": "published", "approved": True, "consent_publication": True},
+                    {"title": "Private draft", "body": "Must never enter the public database.", "status": "draft", "approved": False, "consent_publication": False},
+                    {"title": "No publication consent", "body": "Must remain private.", "status": "published", "approved": True, "consent_publication": False},
+                ],
+            }
+            source.write_text(json.dumps(fixture), encoding="utf-8")
+            build_database(source, output)
+            with sqlite3.connect(output) as connection:
+                self.assertEqual(connection.execute("PRAGMA integrity_check").fetchone()[0], "ok")
+                self.assertEqual(connection.execute("SELECT COUNT(*) FROM events").fetchone()[0], 1)
+                self.assertEqual(connection.execute("SELECT COUNT(*) FROM sermons").fetchone()[0], 1)
+                self.assertEqual(connection.execute("SELECT COUNT(*) FROM public_facebook_media").fetchone()[0], 1)
+                self.assertEqual(connection.execute("SELECT COUNT(*) FROM public_testimonies").fetchone()[0], 1)
+                self.assertEqual(connection.execute("SELECT title FROM public_testimonies").fetchone()[0], "Grace in a hard season")
+                self.assertEqual(connection.execute("SELECT value FROM site_settings WHERE key='facebook_page_url'").fetchone()[0], fixture["facebook_page_url"])
+
+    def test_empty_initial_content_builds_a_valid_database(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "source.json"
+            output = root / "church.sqlite"
+            source.write_text(json.dumps({
+                "events": [], "sermons": [], "facebook_media": [], "testimonies": []
+            }), encoding="utf-8")
+            build_database(source, output)
+            with sqlite3.connect(output) as connection:
+                self.assertEqual(connection.execute("PRAGMA integrity_check").fetchone()[0], "ok")
+                self.assertEqual(connection.execute("SELECT COUNT(*) FROM public_facebook_media").fetchone()[0], 0)
+                self.assertEqual(connection.execute("SELECT COUNT(*) FROM public_testimonies").fetchone()[0], 0)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
