@@ -117,3 +117,64 @@ content:
           - name: approved
             label: Permissions and consent confirmed
             type: boolean
+      - name: facebook_media
+        label: Facebook video and live replay archive
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Video title
+            type: string
+          - name: description
+            label: Description
+            type: text
+          - name: published_at
+            label: Original publication date (YYYY-MM-DD)
+            type: string
+          - name: video_url
+            label: Exact public Facebook video permalink
+            type: string
+          - name: media_type
+            label: Media type (live_replay, video, or reel)
+            type: string
+          - name: verified_by_church
+            label: Link and content verified by church leadership
+            type: boolean
+          - name: approved
+            label: Approved for public embedding
+            type: boolean
+          - name: sort_order
+            label: Display order
+            type: number
+      - name: testimonies
+        label: Approved public testimonies
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Testimony title
+            type: string
+          - name: display_name
+            label: Approved display name (or Church family)
+            type: string
+          - name: body
+            label: Testimony text
+            type: text
+          - name: scripture
+            label: Scripture reference
+            type: string
+          - name: published_at
+            label: Publication date (YYYY-MM-DD)
+            type: string
+          - name: status
+            label: Publication status (draft or published)
+            type: string
+          - name: consent_publication
+            label: Written consent to publish confirmed
+            type: boolean
+          - name: approved
+            label: Approved by church leadership
+            type: boolean
+          - name: sort_order
+            label: Display order
+            type: number
