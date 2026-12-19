@@ -238,3 +238,60 @@ Do not publish names, phone numbers, email addresses, or personal contact detail
 - Southwest Indiana District teen registration portal: https://teenquiz.swidnazarene.org
 
 All links, schedules, and rules must be rechecked with the official source before publication.
+
+
+## 14. Verified 2026–27 Southwest Indiana district research (checked 2026-12-19)
+
+### Competition translation
+- USA/Canada NYI Q2025 Rules & Guidelines (effective August 2024), §4.1, specifies NIV 2011 for English-language competition questions.
+- NYI Connect's Youth Quizzing page independently says quizzing uses NIV 2011.
+- The separate Church of the Nazarene Study the Word page says its English study materials use NIV 1984 and advises users to confirm with area leadership. This describes a separate study resource, not the competition translation specified by Q2025 §4.1.
+- Local Southwest Indiana District confirmation remains pending; do not overstate district confirmation.
+
+### Published 2026–27 district invitational schedule
+All schedule PDF meet times are listed as 10 a.m.–3 p.m. Eastern Time. Confirm the applicable clock time with district/host, especially for venues in another time zone.
+
+| Date | Schedule PDF host | Scripture | Note |
+|---|---|---|---|
+| 2026-09-12 | Brazil | John 1–3 | Past |
+| 2026-10-10 | St. Bernice | John 1–6 | Past |
+| 2026-11-14 | Point Township | John 1–9 | PDF notes St. Louis Quiz-off |
+| 2026-12-12 | Rockville | John 1–12 | “Mix-up” Quiz; past |
+| 2027-01-09 | Columbus 1st | John 1–15 | Upcoming at research date |
+| 2027-02-13 | Spencer | John 1–18 | Upcoming |
+| 2027-03-13 | Brazil | John 1–21 | Finals and FCL Quiz-off |
+
+**Source conflict:** The live district events calendar lists November 14 as Northside Community, while the 2026–27 schedule PDF lists Point Township. The live events calendar lists March 13 finals location as TBD, while the PDF lists Brazil. Neither conflict is silently resolved here; request written district confirmation.
+
+### Off-district events shown on the 2026–27 schedule PDF
+- 2026-09-19 — September Showdown, Portage, MI (John 1–4), open invitational.
+- 2026-10-17 — QuizFest, College Church of the Nazarene / ONU (John 1–7), open invitational.
+- 2026-12-04 to 2026-12-05 — St. Louis Top Ten Tournament (John 1–11); SWID All-Stars qualify via Top-15 Quiz-off at November meet.
+- 2027-01-16 — Lela Close Memorial Quiz, Flint, MI, open invitational.
+- 2027-02-20 — Indiana Classic Bible Quiz, Kokomo, open invitational.
+- 2027-05-07 to 2027-05-09 — ONU Field Quiz / Celebrate Life (John 1–21); SWID All-Stars qualify via Top-15 Quiz-off at March Finals.
+
+### National rules and local eligibility
+- Q2025 §§1.1–1.3: local Nazarene NYI membership eligibility is subject to district/regional/national decisions; NYI ministry focus is ages 12+ and local/district councils may modify it; district quiz director and District NYI Council resolve district-level eligibility.
+- Q2025 §2.1: up to five eligible quizzers on a team, four active at the start of a round. §2.2 encourages cross-church cooperation where needed.
+- Q2025 §4.2: official USA/Canada zone and district questions are made available by the USA/Canada NYI Quiz representative and Nazarene Publishing House only to the registered district quiz director.
+- The prior 2025–26 SWID FAQ described grades 6–12, teams of 1–5, registration by the Friday before the meet, and a $5 fee. These are historical prior-season details, not confirmed 2026–27 rules.
+
+### District contacts
+- Garrett Lee — primary contact/coordinator — pastorgalee@gmail.com — 812-201-7220.
+- Ian Hartsook — off-district tournament coordinator — hartsoif@me.com — 812-216-0653.
+- Nick Bebout — technology specialist — nbebout@swidnazarene.org — 812-783-1212.
+- Registration portal shown on district resources: https://teenquiz.swidnazarene.org (confirm current event availability).
+
+### Independent question-review gate
+A question-by-question register is maintained at `docs/teen-bible-quizzing-review-register-2026-27.md`. All question entries remain unreviewed until an independent reviewer records name, date, passage/translation, answer verification, ambiguity/reference checks, decision and content revision. A reviewer pass does not confer official district status.
+
+### Source links
+- Q2025 Rules & Guidelines: https://nyiconnect.com/wp-content/uploads/2024/08/bq-rules-and-guidelines-2025-AUG-Final.pdf
+- NYI Connect: https://nyiconnect.com/youth-quizzing/
+- Study the Word: https://nazarene.org/nyi/study-the-word/
+- SWID 2026–27 schedule PDF: https://static1.squarespace.com/static/57f80092b3db2b529d354654/t/6a5bec172a579d632ca80477/1784409111796/2026-2027%2BTeen%2BQuizzing%2BSchedule.pdf
+- SWID events calendar: https://www.swidnazarene.org/events/
+- SWID Youth Quizzing: https://www.swidnazarene.org/youth-quizzing
+
+A ready-to-send district confirmation email and response tracker are in `docs/teen-bible-quizzing-leadership-confirmation-2026-27.md`.

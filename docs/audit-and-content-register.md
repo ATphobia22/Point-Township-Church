@@ -79,3 +79,21 @@ Facebook iframe rendering and PWA install prompts.
 Content owners: church leadership approves events, sermons, photos, testimonies,
 and pastoral messages; designated GitHub-authorized editors maintain Pages CMS;
 district quiz leadership owns translation/rules/schedule confirmation.
+
+
+## 2026-12-19 follow-up — Teen Bible Quizzing season verification
+
+The Point Township Church repository is the canonical source for the public church site and `quizzing.html`. Added a sourced district schedule/rules section, a separate translation explanation, leadership contacts, a written confirmation email/tracker, and an independent per-question review ledger.
+
+| Finding | Evidence | Disposition |
+|---|---|---|
+| National competition translation was described as unresolved | USA/Canada NYI Q2025 §4.1 and NYI Connect both specify NIV 2011; Study the Word separately says its English study materials use NIV 1984 | Corrected distinction; local SWID confirmation still pending |
+| District schedule host ambiguity | 2026–27 schedule PDF says Nov 14 Point Township; live district events calendar says Northside Community | Both sources shown; district decision pending |
+| March finals location ambiguity | 2026–27 PDF says Brazil; live district calendar says TBD | Both sources shown; district decision pending |
+| Prior-year FAQ risked being treated as current eligibility/fee policy | 2025–26 FAQ describes grades 6–12, 1–5 team, Friday registration and $5 fee; national Q2025 assigns local eligibility decisions to district leadership | Explicitly historical only; written 2026–27 confirmation requested |
+| Practice bank lacked an actionable reviewer ledger | All authored questions are currently marked awaiting second reviewer / reviewer unassigned | Added per-question register; no reviewer sign-off fabricated |
+| Parent/coach and leadership confirmation process needed an artifact | Primary, tournament and technology contacts listed in current schedule PDF | Added ready-to-send email and response tracker |
+
+**Remaining external release gates:** receive written SWID confirmation; complete independent review of every question against the confirmed edition; resolve the Nov 14 and Mar 13 source conflicts; confirm local time-zone interpretation, eligibility, registration, fees and any local rule modifications. These cannot be truthfully completed by editing repository text alone.
+
+**Repository-wide follow-ups still visible in the existing audit:** real-device/browser verification for Facebook embeds and PWA install behavior; confirm/remove the stale standalone HTML and ZIP artifacts from the repository; supply approved church-owned gallery images and testimony content with consent; add PNG app icons and a vendored offline database library. See the existing findings above for evidence and scope.

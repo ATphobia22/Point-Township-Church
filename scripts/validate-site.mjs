@@ -114,8 +114,8 @@ assert.ok(existsSync("data/church.sqlite") && statSync("data/church.sqlite").siz
 
 requireText(quizzing, [
   "Teen Bible Quizzing", "not official district questions", "not an official competition score",
-  "1984 NIV", "2011 NIV", 'id="chapter-grid"', 'id="start"', 'id="clear-data"',
-  "assets/quizzing-core.js", "assets/quizzing-questions.js", "Parents &amp; coaches"
+  "NIV 1984", "NIV 2011", 'id="district-season"', 'id="question-review"', "Northside Community", "Point Township", "Garrett Lee", 'id="chapter-grid"', 'id="start"', 'id="clear-data"',
+  "assets/quizzing-core.js", "assets/quizzing-questions.js", "Parents &amp; coaches", "NIV 2011", "NIV 1984", "question-by-question review"
 ], "Quizzing page");
 assert.ok(!quizzing.includes("leaderboard") || quizzing.includes("no leaderboards"), "No public leaderboards.");
 assert.ok(!/fetch\(/.test(quizzing), "Quizzing page must not transmit answers or progress.");
