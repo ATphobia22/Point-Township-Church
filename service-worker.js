@@ -1,7 +1,7 @@
 "use strict";
 const CACHE_PREFIX = "point-township-church";
-const SHELL_CACHE = CACHE_PREFIX + "-shell-v3";
-const CONTENT_CACHE = CACHE_PREFIX + "-content-v2";
+const SHELL_CACHE = CACHE_PREFIX + "-shell-v4";
+const CONTENT_CACHE = CACHE_PREFIX + "-content-v3";
 const BIBLE_CACHE = CACHE_PREFIX + "-bible-v1";
 const CORE_ASSETS = [
   "./",
@@ -11,10 +11,13 @@ const CORE_ASSETS = [
   "./testimonies.html",
   "./media.html",
   "./resources.html",
+  "./quizzing.html",
+  "./assets/quizzing-core.js",
+  "./assets/quizzing-questions.js",
   "./offline.html",
   "./manifest.webmanifest",
   "./assets/church-icon.svg",
-  "./content/site-content.json",
+  "./content/site-content.public.json",
   "./data/church.sqlite"
 ];
 
@@ -46,7 +49,7 @@ async function networkFirst(request, cacheName) {
   const cache = await caches.open(cacheName);
   try {
     const response = await fetch(request);
-    if (response && response.ok && response.type !== "opaque") {
+    if (response && response.status === 200 && response.type !== "opaque") {
       await cache.put(request, response.clone());
     }
     return response;
@@ -62,7 +65,7 @@ async function cacheFirst(request, cacheName) {
   const cached = await cache.match(request);
   if (cached) return cached;
   const response = await fetch(request);
-  if (response && response.ok && response.type !== "opaque") {
+  if (response && response.status === 200 && response.type !== "opaque") {
     await cache.put(request, response.clone());
   }
   return response;
@@ -71,6 +74,7 @@ async function cacheFirst(request, cacheName) {
 self.addEventListener("fetch", event => {
   const request = event.request;
   if (request.method !== "GET") return;
+  if (request.headers.has("range") || request.destination === "audio" || request.destination === "video") return;
   const url = new URL(request.url);
 
   if (url.hostname === "api.getbible.net" && url.pathname.startsWith("/v2/kjv/")) {
@@ -85,7 +89,7 @@ self.addEventListener("fetch", event => {
 
   if (url.origin !== self.location.origin) return;
 
-  if (url.pathname.endsWith("/content/site-content.json") || url.pathname.endsWith("/data/church.sqlite")) {
+  if (url.pathname.endsWith("/content/site-content.public.json") || url.pathname.endsWith("/data/church.sqlite")) {
     event.respondWith(networkFirst(request, CONTENT_CACHE).catch(async () => {
       const shell = await caches.open(SHELL_CACHE);
       const fallback = await shell.match(request);

@@ -16,12 +16,34 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.65 var(--sans)}a{color:inherit}.topline{background:var(--forest);color:#eaf0e9;padding:8px 5vw;font-size:.78rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.topline a{color:#f2d8a8}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:var(--paper);border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.mark{width:42px;height:42px;border:1px solid #d8c39e;border-radius:50%;display:grid;place-items:center;color:var(--forest);font:1.4rem var(--serif)}.brand strong{display:block;font:600 1rem var(--serif)}.brand small{display:block;color:var(--muted);font-size:.65rem;letter-spacing:.13em;text-transform:uppercase}.navlinks{display:flex;gap:22px;align-items:center}.navlinks a{text-decoration:none;font-size:.86rem;font-weight:700}.hero{background:linear-gradient(120deg,#193b30,#2f5a49);color:white;padding:58px 5vw 64px}.wrap{width:min(1040px,100%);margin:auto}.kicker{color:#e7c991;text-transform:uppercase;letter-spacing:.18em;font-size:.72rem;font-weight:700}.hero h1{font:600 clamp(2.6rem,6vw,4.4rem)/1.05 var(--serif);margin:14px 0}.hero p{max-width:650px;color:#d7e1d9}.reader{width:min(1040px,90%);margin:42px auto 90px}.panel{background:var(--paper);border:1px solid var(--line);padding:clamp(20px,4vw,34px);box-shadow:var(--shadow)}.controls{display:grid;grid-template-columns:1.5fr 1fr auto;gap:14px;align-items:end}.field label{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:7px}.field select,.field input{width:100%;min-height:46px;padding:10px 12px;border:1px solid #c9cec6;background:#fff;border-radius:3px;font:inherit;color:var(--ink)}button,.button{border:1px solid var(--forest);background:var(--forest);color:white;padding:12px 18px;border-radius:3px;font:700 .9rem var(--sans);cursor:pointer;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;min-height:46px}button:hover,.button:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0 10px}.toolbar div{display:flex;gap:9px;flex-wrap:wrap}.toolbar button{background:transparent;color:var(--forest)}.toolbar button:hover{background:var(--gold);color:var(--ink)}.search{max-width:360px}.reader-heading{font:600 2.2rem var(--serif);margin:30px 0 16px;border-bottom:1px solid var(--line);padding-bottom:14px}.status{color:var(--muted);font-size:.87rem;min-height:26px}.verses{display:grid;gap:7px}.verse{display:grid;grid-template-columns:54px 1fr auto;gap:14px;align-items:start;padding:13px 0;border-bottom:1px solid #ecebe4}.verse-number{font-weight:700;color:#9a7135;font-size:.8rem;padding-top:3px}.verse-text{margin:0;font:1.08rem/1.8 Georgia,serif}.copy-verse{min-height:34px;padding:6px 10px;font-size:.72rem;background:transparent;color:var(--forest)}.empty{background:#f4f2eb;padding:18px;color:var(--muted)}.note{font-size:.8rem;color:var(--muted);margin-top:22px}.back{display:inline-block;margin-top:24px;color:var(--forest);font-weight:700}.footer{background:#10271f;color:#dce6dd;padding:30px 5vw}.footer a{color:#f0d5a2}.footer-inner{max-width:1040px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer small{color:#aebdb1}
 @media(max-width:720px){.nav{height:auto;min-height:76px;align-items:flex-start;padding-top:16px;padding-bottom:16px;gap:15px;flex-wrap:wrap}.navlinks{width:100%;flex-wrap:wrap;gap:14px}.controls{grid-template-columns:1fr 1fr}.controls .field:first-child{grid-column:1/-1}.controls button{grid-column:1/-1}.verse{grid-template-columns:35px 1fr}.copy-verse{grid-column:2;justify-self:start}.topline{font-size:.72rem}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<style id="all-ages-ui">
+/* All-ages UI (2026-12-19, researched): 18px base, 1.7 line-height, darker
+   muted text for >=4.5:1 contrast, 48px touch targets, visible focus,
+   underlined in-text links, reduced-motion respect. See docs/design-notes.md. */
+:root{--muted:#3f5046}
+html{font-size:18px;scroll-padding-top:110px}
+body{font-size:1.05rem;line-height:1.7}
+p,li{max-width:72ch}
+small{font-size:.9rem}
+a{text-underline-offset:3px}
+main a:not(.btn):not(.button):not(.brand){text-decoration:underline}
+:focus-visible{outline:3px solid #7a4d00!important;outline-offset:3px;border-radius:2px}
+.navlinks a,.links a{display:inline-flex;align-items:center;min-height:48px;padding:10px 8px;font-size:.95rem}
+.btn,.button,.nav-cta,button{min-height:48px}
+input,select,textarea{font-size:1rem;min-height:48px;padding:12px}
+input[type=checkbox],input[type=radio]{width:24px;height:24px;min-height:24px}
+label{line-height:1.5}
+img,iframe,video{max-width:100%}
+.topline{font-size:.85rem}
+@media(max-width:560px){html{font-size:17px}.navlinks a,.links a{padding:12px 10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <div class="topline"><span>POINT TOWNSHIP CHURCH OF THE NAZARENE</span><time id="local-date-time" aria-label="Current local date and time in Mount Vernon, Indiana">Mount Vernon local time</time></div>
 <header class="nav">
 <a class="brand" href="index.html"><span class="mark" aria-hidden="true">✝</span><span><strong>Point Township Church</strong><small>of the Nazarene</small></span></a>
-<nav class="navlinks" aria-label="Main navigation"><a href="index.html">Home</a><a href="prayer.html">Prayer</a><a href="index.html#faith">What We Believe</a><a href="index.html#resources">Resources</a></nav>
+<nav class="navlinks" aria-label="Main navigation"><a href="index.html">Home</a><a href="prayer.html">Prayer</a><a href="index.html#faith">What We Believe</a><a href="index.html#resources">Resources</a><a href="quizzing.html">Quizzing</a></nav>
 </header>
 <section class="hero"><div class="wrap"><div class="kicker">Scripture for everyone</div><h1>Read the King James Bible.</h1><p>Open a book and chapter, read the Scripture here on the church website, and copy individual verses for personal study or encouragement.</p></div></section>
 <main class="reader">
@@ -128,7 +150,9 @@ function renderVerses() {
   showStatus(activeName + ' · ' + filtered.length + ' of ' + activeVerses.length + ' verses shown · King James Version');
 }
 
+let chapterRequestToken = 0;
 async function loadChapter() {
+  const requestToken = ++chapterRequestToken;
   const bookNumber = Number(bookSelect.value);
   const chapterNumber = Number(chapterSelect.value);
   const bookName = BIBLE_BOOKS[bookNumber - 1][0];
@@ -146,6 +170,7 @@ async function loadChapter() {
       if (!chapter || !Array.isArray(chapter.verses) || chapter.verses.length === 0) throw new Error('The scripture service returned an unexpected chapter format.');
       chapterCache.set(key, chapter);
     }
+    if (requestToken !== chapterRequestToken) return;
     activeVerses = chapter.verses;
     const title = document.createElement('h2');
     title.className = 'reader-heading';

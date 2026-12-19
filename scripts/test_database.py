@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from build_database import build_database, is_facebook_video_url, safe_sermon_media_url
+from build_database import build_database, is_facebook_video_url, public_content, safe_sermon_media_url
 
 
 class ChurchDatabaseTests(unittest.TestCase):
@@ -69,7 +69,7 @@ class ChurchDatabaseTests(unittest.TestCase):
                 self.assertEqual(connection.execute("SELECT COUNT(*) FROM public_testimonies").fetchone()[0], 1)
                 self.assertEqual(connection.execute("SELECT title FROM public_testimonies").fetchone()[0], "Grace in a hard season")
                 self.assertEqual(connection.execute("SELECT value FROM site_settings WHERE key='facebook_page_url'").fetchone()[0], fixture["facebook_page_url"])
-                self.assertEqual(connection.execute("SELECT COUNT(*) FROM resource_links").fetchone()[0], 15)
+                self.assertEqual(connection.execute("SELECT COUNT(*) FROM resource_links").fetchone()[0], 16)
                 self.assertEqual(
                     connection.execute("SELECT url FROM resource_links WHERE resource_id='our-daily-bread-podcast'").fetchone()[0],
                     "https://www.odbm.org/en/podcasts",
@@ -82,6 +82,34 @@ class ChurchDatabaseTests(unittest.TestCase):
                     connection.execute("SELECT url FROM resource_links WHERE resource_id='artos-academy'").fetchone()[0],
                     "https://www.odbm.org/en/artos-academy",
                 )
+
+    def test_page_queries_execute_against_views(self) -> None:
+        # Regression: views once omitted sort_order, breaking media/testimonies pages.
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory); source = root / "s.json"; output = root / "c.sqlite"
+            source.write_text(json.dumps({"events": [], "sermons": [], "facebook_media": [], "testimonies": []}), encoding="utf-8")
+            build_database(source, output)
+            with sqlite3.connect(output) as connection:
+                connection.execute("SELECT media_id,title,description,published_at,video_url,media_type,metadata_verified FROM public_facebook_media ORDER BY sort_order ASC,published_at DESC").fetchall()
+                connection.execute("SELECT testimony_id, title, display_name, body, scripture, published_at FROM public_testimonies ORDER BY sort_order ASC, published_at DESC").fetchall()
+
+    def test_public_content_filters_unapproved_and_testimonies(self) -> None:
+        data = {
+            "facebook_page_url": "https://www.facebook.com/profile.php?id=100090267905359",
+            "pastor_welcome_approved": False,
+            "pastor_welcome": {"title": "Draft", "body": "Unapproved draft body", "portrait": "", "approved": False},
+            "events": [{"title": "Draft event", "date": "2026-12-24", "status": "draft", "verified_by_church": False}],
+            "sermons": [], "gallery": [{"image": "assets/church-gallery/x.jpg", "approved": False}],
+            "facebook_media": [],
+            "testimonies": [{"title": "Private", "body": "secret", "approved": False, "consent_publication": False}],
+        }
+        public = public_content(data)
+        self.assertEqual(public["events"], [])
+        self.assertEqual(public["gallery"], [])
+        self.assertEqual(public["testimonies"], [])
+        self.assertEqual(public["pastor_welcome"]["body"], "")
+        self.assertNotIn("secret", json.dumps(public))
+        self.assertNotIn("Unapproved draft body", json.dumps(public))
 
     def test_empty_initial_content_builds_a_valid_database(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

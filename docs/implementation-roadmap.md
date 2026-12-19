@@ -1,6 +1,20 @@
 # Point Township Church website — full redesign and delivery roadmap
 
-**Status:** Planning baseline for review; not an implementation completion report  
+**Status:** Landed on `main` 2026-12-19 with implementation progress below; not a completion report for approval-gated items
+
+> **2026-12-19 implementation update (honest status).** Done: Phase 0 audit
+> (`docs/audit-and-content-register.md`, findings with severity/disposition);
+> content register marking verified vs awaiting-confirmation; Teen Bible
+> Quizzing John practice experience (`quizzing.html`, original questions,
+> practice-only scoring, local-only progress); build/deploy hardening
+> (staged Pages artifact, filtered public content, view-query regression tests,
+> link/asset checks in CI). **Not done / still gated:** three design directions
+> and explicit design selection before any wholesale redesign (Phase 1);
+> church-leadership confirmation of local content, pastor welcome, events,
+> photos, sermons, testimonies (Phase 2); district written confirmation of quiz
+> translation edition, rules, scoring, schedule, eligibility (Phase 4 exit);
+> leadership sign-off and real-device manual verification (Phase 5). No
+> approval is claimed where none exists.
 **Target branch:** `main`  
 **Research baseline:** 2026-12-19  
 **Deployment target:** GitHub Pages at https://atphobia22.github.io/Point-Township-Church/

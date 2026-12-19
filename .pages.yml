@@ -1,6 +1,6 @@
 media:
   input: assets/church-gallery
-  output: /assets/church-gallery
+  output: assets/church-gallery
 content:
   - name: site_content
     label: Website content
@@ -134,9 +134,15 @@ content:
           - name: video_url
             label: Exact public Facebook video permalink
             type: string
+          - name: id
+            label: Stable record ID (do not change existing values)
+            type: string
           - name: media_type
             label: Media type (live_replay, video, or reel)
             type: string
+          - name: metadata_verified
+            label: Title/date metadata verified (leave off until confirmed)
+            type: boolean
           - name: verified_by_church
             label: Link and content verified by church leadership
             type: boolean

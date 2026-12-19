@@ -17,12 +17,34 @@
 @media(max-width:760px){.grid{grid-template-columns:1fr}.navlinks{width:100%;gap:12px}.topline{font-size:.72rem}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+<style id="all-ages-ui">
+/* All-ages UI (2026-12-19, researched): 18px base, 1.7 line-height, darker
+   muted text for >=4.5:1 contrast, 48px touch targets, visible focus,
+   underlined in-text links, reduced-motion respect. See docs/design-notes.md. */
+:root{--muted:#3f5046}
+html{font-size:18px;scroll-padding-top:110px}
+body{font-size:1.05rem;line-height:1.7}
+p,li{max-width:72ch}
+small{font-size:.9rem}
+a{text-underline-offset:3px}
+main a:not(.btn):not(.button):not(.brand){text-decoration:underline}
+:focus-visible{outline:3px solid #7a4d00!important;outline-offset:3px;border-radius:2px}
+.navlinks a,.links a{display:inline-flex;align-items:center;min-height:48px;padding:10px 8px;font-size:.95rem}
+.btn,.button,.nav-cta,button{min-height:48px}
+input,select,textarea{font-size:1rem;min-height:48px;padding:12px}
+input[type=checkbox],input[type=radio]{width:24px;height:24px;min-height:24px}
+label{line-height:1.5}
+img,iframe,video{max-width:100%}
+.topline{font-size:.85rem}
+@media(max-width:560px){html{font-size:17px}.navlinks a,.links a{padding:12px 10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <div class="topline"><span>POINT TOWNSHIP CHURCH OF THE NAZARENE</span><time id="local-date-time">Mount Vernon local time</time></div>
 <header class="nav">
 <a class="brand" href="index.html"><span class="mark" aria-hidden="true">✝</span><span><strong>Point Township Church</strong><small>of the Nazarene</small></span></a>
-<nav class="navlinks" aria-label="Main navigation"><a href="index.html">Home</a><a href="prayer.html">Prayer</a><a href="bible.html">Bible</a><a href="media.html">Watch & Listen</a><a href="index.html#faith">What We Believe</a></nav>
+<nav class="navlinks" aria-label="Main navigation"><a href="index.html">Home</a><a href="prayer.html">Prayer</a><a href="bible.html">Bible</a><a href="media.html">Watch & Listen</a><a href="index.html#faith">What We Believe</a><a href="quizzing.html">Quizzing</a></nav>
 </header>
 <section class="hero"><div class="wrap"><div class="kicker">Stories of grace</div><h1>God is still at work.</h1><p>A testimony is a way to remember and share the faithfulness of God—how He has met us, carried us, changed us, and given us hope through Jesus Christ.</p></div></section>
 <main class="content"><div class="wrap">

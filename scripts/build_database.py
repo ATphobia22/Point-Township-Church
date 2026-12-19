@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SOURCE = ROOT / "content" / "site-content.json"
 DEFAULT_SCHEMA = ROOT / "db" / "schema.sql"
 DEFAULT_OUTPUT = ROOT / "data" / "church.sqlite"
+DEFAULT_PUBLIC_CONTENT = ROOT / "content" / "site-content.public.json"
 ALLOWED_FACEBOOK_HOSTS = {"facebook.com", "www.facebook.com", "m.facebook.com", "fb.watch"}
 
 
@@ -108,6 +109,48 @@ def stable_id(prefix: str, item: dict, identity: str) -> str:
         return supplied[:96]
     digest = hashlib.sha256(identity.encode("utf-8")).hexdigest()[:24]
     return f"{prefix}_{digest}"
+
+
+def _sort_order(item: dict, index: int) -> int:
+    value = item.get("sort_order")
+    if value is None:
+        return index
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        print(f"warning: ignoring non-numeric sort_order {value!r}; using position {index}")
+        return index
+
+
+def public_content(data: dict) -> dict:
+    """Filtered copy safe to serve: approval/consent gates applied, no testimonies."""
+    pastor = data.get("pastor_welcome") if isinstance(data.get("pastor_welcome"), dict) else {}
+    pastor_ok = truth(data.get("pastor_welcome_approved")) and truth(pastor.get("approved"))
+    return {
+        "facebook_page_url": safe_https_url(data.get("facebook_page_url")),
+        "facebook_live_video_url": safe_https_url(data.get("facebook_live_video_url")) if is_facebook_video_url(data.get("facebook_live_video_url")) else "",
+        "current_pastor_name": text(data.get("current_pastor_name")),
+        "current_pastor_title": text(data.get("current_pastor_title")),
+        "pastor_welcome_approved": pastor_ok,
+        "pastor_welcome": {
+            "title": text(pastor.get("title")) if pastor_ok else "",
+            "body": text(pastor.get("body")) if pastor_ok else "",
+            "portrait": text(pastor.get("portrait")) if pastor_ok else "",
+            "approved": pastor_ok,
+        },
+        "events": [e for e in list_value(data, "events") if e.get("status") == "published" and truth(e.get("verified_by_church"))],
+        "sermons": [s for s in list_value(data, "sermons") if truth(s.get("approved")) and safe_sermon_media_url(s.get("media_url"))],
+        "gallery": [g for g in list_value(data, "gallery") if truth(g.get("approved"))],
+        "facebook_media": [m for m in list_value(data, "facebook_media") if truth(m.get("approved")) and truth(m.get("verified_by_church")) and is_facebook_video_url(m.get("video_url"))],
+        "testimonies": [],
+    }
+
+
+def write_public_content(source_path: Path = DEFAULT_SOURCE, output_path: Path = DEFAULT_PUBLIC_CONTENT) -> Path:
+    data = read_json(source_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(json.dumps(public_content(data), indent=2) + "\n", encoding="utf-8")
+    return output_path
 
 
 def build_database(source_path: Path = DEFAULT_SOURCE, output_path: Path = DEFAULT_OUTPUT) -> Path:
@@ -199,7 +242,10 @@ def build_database(source_path: Path = DEFAULT_SOURCE, output_path: Path = DEFAU
                 video_url = text(item.get("video_url"))
                 if not title or not is_facebook_video_url(video_url):
                     continue
-                media_type = text(item.get("media_type")) or "live_replay"
+                media_type = text(item.get("media_type"))
+                if not media_type:
+                    print(f"warning: skipping Facebook media without media_type: {title}")
+                    continue
                 if media_type not in {"live_replay", "video", "reel"}:
                     raise ValueError(f"Unsupported Facebook media_type: {media_type}")
                 identity = text(item.get("id")) or video_url
@@ -210,8 +256,8 @@ def build_database(source_path: Path = DEFAULT_SOURCE, output_path: Path = DEFAU
                     (
                         stable_id("facebook", item, identity), title,
                         text(item.get("description")), text(item.get("published_at")),
-                        video_url, media_type, int(truth(item.get("metadata_verified", True))),
-                        int(item.get("sort_order") if item.get("sort_order") is not None else index),
+                        video_url, media_type, int(truth(item.get("metadata_verified"))),
+                        _sort_order(item, index),
                     ),
                 )
 
@@ -231,7 +277,7 @@ def build_database(source_path: Path = DEFAULT_SOURCE, output_path: Path = DEFAU
                         stable_id("testimony", item, identity), title,
                         text(item.get("display_name"), "Church family") or "Church family",
                         body, text(item.get("scripture")), text(item.get("published_at")),
-                        int(item.get("sort_order", index)),
+                        _sort_order(item, index),
                     ),
                 )
 
@@ -251,6 +297,7 @@ def build_database(source_path: Path = DEFAULT_SOURCE, output_path: Path = DEFAU
                 ("testimonies", "Testimonies", "testimonies.html", "fellowship", 13),
                 ("media", "Watch and listen", "media.html", "media", 14),
                 ("resources", "Bible study and ministry resources", "resources.html", "study", 15),
+                ("quizzing", "Teen Bible Quizzing — John 2026-27 practice", "quizzing.html", "discipleship", 16),
             ]
             connection.executemany(
                 "INSERT INTO resource_links(resource_id,label,url,category,sort_order) VALUES (?,?,?,?,?)",
@@ -260,8 +307,14 @@ def build_database(source_path: Path = DEFAULT_SOURCE, output_path: Path = DEFAU
             integrity = connection.execute("PRAGMA integrity_check").fetchone()
             if not integrity or integrity[0] != "ok":
                 raise RuntimeError(f"SQLite integrity_check failed: {integrity}")
-            for view in ("public_testimonies", "public_facebook_media"):
-                connection.execute(f"SELECT COUNT(*) FROM {view}").fetchone()
+            # Execute the exact queries the website pages run, so view/column
+            # drift (e.g. a missing sort_order) fails the build, not visitors.
+            connection.execute(
+                "SELECT media_id,title,description,published_at,video_url,media_type,metadata_verified "
+                "FROM public_facebook_media ORDER BY sort_order ASC,published_at DESC").fetchall()
+            connection.execute(
+                "SELECT testimony_id, title, display_name, body, scripture, published_at "
+                "FROM public_testimonies ORDER BY sort_order ASC, published_at DESC").fetchall()
         finally:
             connection.close()
         os.replace(temporary_path, output_path)
@@ -277,6 +330,8 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     args = parser.parse_args()
     path = build_database(args.source, args.output)
+    public_path = write_public_content(args.source)
+    print(f"Built filtered public content: {public_path}")
     with sqlite3.connect(path) as connection:
         counts = {
             table: connection.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]

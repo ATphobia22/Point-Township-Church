@@ -1,6 +1,14 @@
 # Teen Bible Quizzing — 2026–27 John season
 
-**Status:** Functional product specification for review; not yet implemented  
+**Status:** Implemented as a single consolidated `quizzing.html` practice experience 2026-12-19 (study center, six practice modes, practice-only scoring, local-only progress, printable sheet, anonymized CSV, parent/coach section); district confirmation still outstanding
+
+> Implementation note: the five recommended routes were consolidated into one
+> page with all capabilities discoverable, per this spec's allowance. Scoring
+> remains transparent learning-mode scoring (correct/attempted + accuracy)
+> labeled "not an official competition score" until the district confirms a
+> rule profile. Questions are original and paraphrased with references; a
+> second-reviewer pass and district translation/rules confirmation remain
+> required before any competition-aligned claim.
 **Audience:** Teen quizzers, parents/guardians, coaches, quizmasters, and church leaders  
 **Season book:** Gospel of John  
 **Deployment constraint:** Static GitHub Pages; no accounts or private server assumed

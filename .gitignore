@@ -1,0 +1,4 @@
+data/
+scripts/__pycache__/
+content/site-content.public.json
+_site/
