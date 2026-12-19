@@ -146,8 +146,9 @@ const topLink=document.getElementById('toTop');window.addEventListener('scroll',
 async function loadChurchContent(){
   const httpsUrl=value=>{try{const u=new URL(value);return u.protocol==="https:"?u:null}catch{return null}};
   const safeImage=value=>{if(typeof value!=="string")return null;if(value.startsWith("/assets/church-gallery/")&&!value.split("/").includes(".."))return value;const u=httpsUrl(value);return u?u.href:null};
+  const safeMedia=value=>{if(typeof value!=="string")return null;const candidate=value.trim();if(candidate.startsWith("assets/sermon-media/")&&!candidate.split("/").includes("..")&&/\.(mp4|webm|mp3|m4a|ogg|wav)$/i.test(candidate))return candidate;const u=httpsUrl(candidate);return u?u.href:null};
   const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
-  const makeCard=(title,detail,extra,url,label)=>{const c=el("article","ministry");c.append(el("h3","",title),el("p","",detail));if(extra)c.append(el("p","",extra));const u=httpsUrl(url);if(u){const a=el("a","text-link",label||"Open link ↗");a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";c.append(a)}return c};
+  const makeCard=(title,detail,extra,url,label)=>{const c=el("article","ministry");c.append(el("h3","",title),el("p","",detail));if(extra)c.append(el("p","",extra));const u=safeMedia(url);if(u){const a=el("a","text-link",label||"Open link ↗");a.href=u;a.target="_blank";a.rel="noopener noreferrer";c.append(a)}return c};
   try{
     const response=await fetch("content/site-content.json",{cache:"no-store"});
     if(!response.ok)throw new Error("CMS JSON unavailable");
@@ -195,7 +196,7 @@ async function loadChurchContent(){
     }
     if(!events.length)eventRoot.append(makeCard("No confirmed upcoming events yet","New events appear here after church leadership verifies and publishes them.","Follow the combined Facebook page for current announcements.",data.facebook_page_url,"Church Facebook page ↗"));
     const sermonRoot=document.getElementById("sermon-list");sermonRoot.replaceChildren();
-    const sermons=(Array.isArray(data.sermons)?data.sermons:[]).filter(s=>s&&s.approved===true&&s.title&&httpsUrl(s.media_url));
+    const sermons=(Array.isArray(data.sermons)?data.sermons:[]).filter(s=>s&&s.approved===true&&s.title&&safeMedia(s.media_url));
     for(const sermon of sermons)sermonRoot.append(makeCard(sermon.title,[sermon.speaker,sermon.date,sermon.scripture].filter(Boolean).join(" · "),sermon.description,sermon.media_url,"Listen / watch ↗"));
     document.getElementById("sermon-count").textContent=sermons.length?sermons.length+" approved message"+(sermons.length===1?"":"s"):"No approved recordings published yet";
     const galleryRoot=document.querySelector("#photos .ministry-grid");galleryRoot.replaceChildren();
