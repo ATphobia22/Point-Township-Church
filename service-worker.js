@@ -10,6 +10,7 @@ const CORE_ASSETS = [
   "./prayer.html",
   "./testimonies.html",
   "./media.html",
+  "./resources.html",
   "./offline.html",
   "./manifest.webmanifest",
   "./assets/church-icon.svg",
