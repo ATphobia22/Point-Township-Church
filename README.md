@@ -21,8 +21,8 @@ https://atphobia22.github.io/Point-Township-Church/
 ## Content maintenance
 
 - Review worship times, off-site locations, and seasonal programs with church leadership before announcing changes.
-- Replace the Unsplash photography with church-owned photographs when available.
-- Add approved sermon recordings, event details, giving links, and social profiles only when the church supplies verified destinations.
+- Add church-owned photographs only after image rights and participant/parental consent are confirmed.
+- Add approved sermon recordings, event details, and media links only when the church supplies verified destinations.
 - The site does not collect personal information or process donations.
 
 ## Accessibility and performance
@@ -35,11 +35,11 @@ Semantic landmarks, skip navigation, keyboard-operable mobile navigation, respon
 
 ## Church content management
 
-The repository includes a Pages CMS configuration at `.pages.yml`. To activate the editor:
+The repository includes a Pages CMS configuration at `.pages.yml`. The editor writes the JSON content file `content/site-content.json`; the site reads it at runtime. To activate the editor:
 
 1. Open https://app.pagescms.org/ and sign in with GitHub.
 2. Install/authorize the Pages CMS GitHub App for this repository.
-3. Open `ATphobia22/Point-Township-Church` and confirm that Events, Sermons, Pastor welcome, and Church integrations appear.
+3. Open `ATphobia22/Point-Township-Church` and confirm that Website content appears, including events, sermons, gallery, pastor welcome, and Facebook Live settings.
 4. Invite only designated church administrators. Use GitHub repository permissions as the access boundary.
 5. Have church leadership review content before publishing. Pages CMS commits edits to GitHub; the Pages workflow deploys commits to the live site.
 
@@ -49,13 +49,14 @@ CMS content is stored under `content/`. A current pastor must approve any person
 
 Upload church-owned or explicitly licensed images under `assets/church-gallery/`. Replace no stock or third-party images with purported church photographs. Obtain participant/parental consent and add accurate captions and alt text.
 
-## Facebook Live, sermons, and giving integrations
+## Facebook, Facebook Live, sermons, and photo publishing
 
-The site includes information sections for Facebook Live, sermons, and giving, but live integrations are not activated until the church supplies:
-- The official Facebook Page URL and a public Facebook Live video/post URL. Meta's embed player supports public Page videos and live videos: https://developers.facebook.com/docs/plugins/embedded-video-player/
-- Approved sermon audio/video URLs and speaker/date metadata.
-- The church's verified online giving checkout URL and provider name, supplied by the authorized treasurer. Never enter card/bank details into this static site.
+The combined Point Township Church of the Nazarene / Beyond the Walls Ministries Facebook page is configured at https://www.facebook.com/profile.php?id=100090267905359. A specific public Facebook Live video URL can be entered in the CMS to activate the embedded player. Meta's embed player supports public Page videos and live videos: https://developers.facebook.com/docs/plugins/embedded-video-player/.
+
+Approved sermon audio/video URLs and speaker/date metadata can be added through the CMS. Events appear publicly only when an authorized editor sets `status` to `published` and `verified_by_church` to `true`. Pastor welcome copy appears as an attributed message only when both approval flags are true. Gallery images appear only when `approved` is true; confirm rights and participant/parental consent first.
+
+There is intentionally no online giving section, payment form, or giving checkout integration on this website.
 
 ## Known approval gates
 
-This repository cannot independently verify the current pastor appointment, approve a pastoral message, provide church-owned photography, authenticate the church's Facebook Page, or authorize a payment destination. Those require church leadership or account-owner input.
+This repository cannot independently approve a pastoral message, provide church-owned photography, verify participant consent, or validate the availability of a particular Facebook Live broadcast. Those require church leadership or account-owner input.
