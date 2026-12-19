@@ -86,6 +86,8 @@ jobs:
           test -s service-worker.js
           test -s manifest.webmanifest
           test -s scripts/validate-site.mjs
+          test -s scripts/prepare-church-media.sh
+          bash -n scripts/prepare-church-media.sh
           node scripts/validate-site.mjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
