@@ -1,0 +1,30 @@
+{
+  "facebook_page_url": "https://www.facebook.com/profile.php?id=100090267905359",
+  "facebook_live_video_url": "",
+  "online_giving_url": "",
+  "giving_provider": "",
+  "current_pastor_name": "Rev. Bryan Thompson",
+  "current_pastor_title": "Pastor",
+  "pastor_welcome_approved": false,
+  "pastor_welcome": {
+    "title": "A welcome from Point Township",
+    "body": "We are glad you are here. At Point Township, our desire is to be a church family that follows Jesus, grows in grace, and shares His love with our neighbors. Whether you are joining us for worship, looking for a place to serve, or simply taking a first step, you are welcome.",
+    "portrait": "",
+    "approved": false
+  },
+  "events": [
+    {
+      "title": "Christmas Eve Service",
+      "date": "2026-12-24",
+      "start_time": "6:00 p.m.",
+      "end_time": "7:30 p.m.",
+      "location": "Beyond the Walls Ministry, 424 Vine Street, Mount Vernon, IN 47620",
+      "description": "Come celebrate the birth of Jesus with the Point Township and Beyond the Walls church family.",
+      "status": "published",
+      "verified_by_church": false,
+      "source_url": "https://happeningnext.com/event/christmas-eve-service-eid3a0ebitqq6"
+    }
+  ],
+  "sermons": [],
+  "gallery": []
+}
