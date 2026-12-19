@@ -25,6 +25,117 @@
   ],
   "sermons": [],
   "gallery": [],
-  "facebook_media": [],
+  "facebook_media": [
+    {
+      "id": "reel-1715032780212882",
+      "title": "Church Reel · December 6, 2026",
+      "description": "Short public reel posted by the official Point Township Church of the Nazarene / Beyond the Walls Ministries Page.",
+      "published_at": "2026-12-06",
+      "video_url": "https://www.facebook.com/reel/1715032780212882",
+      "media_type": "reel",
+      "verified_by_church": true,
+      "approved": true,
+      "sort_order": 1
+    },
+    {
+      "id": "reel-1066712591763988",
+      "title": "Fall Party Announcement",
+      "description": "Fall party announcement: “Fall party will follow right after service!”",
+      "published_at": "2024-11-19",
+      "video_url": "https://www.facebook.com/reel/1066712591763988",
+      "media_type": "reel",
+      "verified_by_church": true,
+      "approved": true,
+      "sort_order": 2
+    },
+    {
+      "id": "reel-321139770740301",
+      "title": "Come Let Us Worship",
+      "description": "Church worship invitation.",
+      "published_at": "2023-12-10",
+      "video_url": "https://www.facebook.com/reel/321139770740301",
+      "media_type": "reel",
+      "verified_by_church": true,
+      "approved": true,
+      "sort_order": 3
+    },
+    {
+      "id": "reel-6631583356964659",
+      "title": "Trust Jesus",
+      "description": "Faith encouragement reel from the church Page.",
+      "published_at": "2023-10-11",
+      "video_url": "https://www.facebook.com/reel/6631583356964659",
+      "media_type": "reel",
+      "verified_by_church": true,
+      "approved": true,
+      "sort_order": 4
+    },
+    {
+      "id": "reel-1032927751021764",
+      "title": "How Will You Choose?",
+      "description": "Short-form church video.",
+      "published_at": "2023-05-10",
+      "video_url": "https://www.facebook.com/reel/1032927751021764",
+      "media_type": "reel",
+      "verified_by_church": true,
+      "approved": true,
+      "sort_order": 5
+    },
+    {
+      "id": "reel-1160450707910595",
+      "title": "Good Friday Service & Celebrate Jesus Play",
+      "description": "Church event and Good Friday service reel.",
+      "published_at": "2023-03-31",
+      "video_url": "https://www.facebook.com/reel/1160450707910595",
+      "media_type": "reel",
+      "verified_by_church": true,
+      "approved": true,
+      "sort_order": 6
+    },
+    {
+      "id": "reel-595537899286540",
+      "title": "Run For Jesus",
+      "description": "Short-form church video.",
+      "published_at": "2023-03-17",
+      "video_url": "https://www.facebook.com/reel/595537899286540",
+      "media_type": "reel",
+      "verified_by_church": true,
+      "approved": true,
+      "sort_order": 7
+    },
+    {
+      "id": "reel-967504564614479",
+      "title": "Jesus Is The Messiah",
+      "description": "Short-form faith message.",
+      "published_at": "2023-03-17",
+      "video_url": "https://www.facebook.com/reel/967504564614479",
+      "media_type": "reel",
+      "verified_by_church": true,
+      "approved": true,
+      "sort_order": 8
+    },
+    {
+      "id": "reel-6195177807194911",
+      "title": "Surrender",
+      "description": "Short-form church video.",
+      "published_at": "2023-03-17",
+      "video_url": "https://www.facebook.com/reel/6195177807194911",
+      "media_type": "reel",
+      "verified_by_church": true,
+      "approved": true,
+      "sort_order": 9
+    },
+    {
+      "id": "reel-710143784179617",
+      "title": "Tell Somebody",
+      "description": "Short-form church video.",
+      "published_at": "2023-03-17",
+      "video_url": "https://www.facebook.com/reel/710143784179617",
+      "media_type": "reel",
+      "verified_by_church": true,
+      "approved": true,
+      "sort_order": 10
+    }
+  ],
   "testimonies": []
 }
