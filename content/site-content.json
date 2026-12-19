@@ -135,6 +135,50 @@
       "verified_by_church": true,
       "approved": true,
       "sort_order": 10
+    },
+    {
+      "id": "reel-731581315222791",
+      "title": "Wonderful Name",
+      "description": "Public church worship reel.",
+      "published_at": "2023-03-17",
+      "video_url": "https://www.facebook.com/reel/731581315222791",
+      "media_type": "reel",
+      "verified_by_church": true,
+      "approved": true,
+      "sort_order": 11
+    },
+    {
+      "id": "reel-3470762893250433",
+      "title": "Prayer Initiative",
+      "description": "Public church prayer and discipleship reel.",
+      "published_at": "2023-03-17",
+      "video_url": "https://www.facebook.com/reel/3470762893250433",
+      "media_type": "reel",
+      "verified_by_church": true,
+      "approved": true,
+      "sort_order": 12
+    },
+    {
+      "id": "reel-810490760490933",
+      "title": "Rainbow",
+      "description": "Public church reel.",
+      "published_at": "2023-03-17",
+      "video_url": "https://www.facebook.com/reel/810490760490933",
+      "media_type": "reel",
+      "verified_by_church": true,
+      "approved": true,
+      "sort_order": 13
+    },
+    {
+      "id": "reel-736654391171752",
+      "title": "A Life of Prayer",
+      "description": "Public church prayer and discipleship reel.",
+      "published_at": "2023-02-16",
+      "video_url": "https://www.facebook.com/reel/736654391171752",
+      "media_type": "reel",
+      "verified_by_church": true,
+      "approved": true,
+      "sort_order": 14
     }
   ],
   "testimonies": []
