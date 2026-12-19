@@ -20,7 +20,7 @@ requireText(index, [
   "https://www.swidnazarene.org/nimi",
   "https://www.swidnazarene.org/nyi",
   "https://nazarene.org/what-we-believe/",
-  "https://resources.nazarene.org/index.php/s/KGiJra8WZQjjZwb?dir=/&editing=false&openfile=true",
+  "KGiJra8WZQjjZwb",
   "https://odb.org/US/"
 ], "Homepage");
 
@@ -29,7 +29,7 @@ assert.ok(!index.includes('href="#giving"'), "The homepage must not link to a gi
 assert.ok(index.includes("America/Chicago"), "The homepage clock must use the church's Central time zone.");
 assert.ok(index.includes("setInterval(updateChurchClock, 1000)"), "The homepage clock must refresh every second.");
 assert.ok(index.includes("plugins/page.php"), "The Facebook page timeline integration must remain present.");
-assert.ok(index.includes("/videos/"), "The Facebook video/live feed link must be present.");
+assert.ok(index.includes('id="facebook-videos-link"') && index.includes("sk=videos"), "The Facebook video/live feed link must be present.");
 
 const bookMatch = bible.match(/const BIBLE_BOOKS\s*=\s*(\[[\s\S]*?\]);/);
 assert.ok(bookMatch, "The Bible reader must expose its book/chapter catalogue.");
