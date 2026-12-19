@@ -1,8 +1,6 @@
 {
   "facebook_page_url": "https://www.facebook.com/profile.php?id=100090267905359",
   "facebook_live_video_url": "",
-  "online_giving_url": "",
-  "giving_provider": "",
   "current_pastor_name": "Rev. Bryan Thompson",
   "current_pastor_title": "Pastor",
   "pastor_welcome_approved": false,
@@ -19,8 +17,8 @@
       "start_time": "6:00 p.m.",
       "end_time": "7:30 p.m.",
       "location": "Beyond the Walls Ministry, 424 Vine Street, Mount Vernon, IN 47620",
-      "description": "Come celebrate the birth of Jesus with the Point Township and Beyond the Walls church family.",
-      "status": "published",
+      "description": "A Christmas Eve gathering for the Point Township and Beyond the Walls church family.",
+      "status": "draft",
       "verified_by_church": false,
       "source_url": "https://happeningnext.com/event/christmas-eve-service-eid3a0ebitqq6"
     }
