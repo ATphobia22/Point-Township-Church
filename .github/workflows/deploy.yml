@@ -2,6 +2,8 @@ name: Deploy Point Township Church website
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -83,6 +85,7 @@ jobs:
           test -s prayer.html
           test -s testimonies.html
           test -s media.html
+          test -s resources.html
           test -s service-worker.js
           test -s manifest.webmanifest
           test -s scripts/validate-site.mjs
