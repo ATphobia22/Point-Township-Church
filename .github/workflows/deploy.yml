@@ -16,6 +16,26 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Build and test church SQLite content database
+        run: |
+          python scripts/build_database.py
+          python scripts/test_database.py
+          python - <<'PY'
+          import sqlite3
+          from pathlib import Path
+          database = Path("data/church.sqlite")
+          if not database.is_file() or database.stat().st_size < 1000:
+              raise SystemExit("The public church SQLite database was not generated.")
+          with sqlite3.connect(database) as connection:
+              if connection.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
+                  raise SystemExit("The generated SQLite database failed integrity_check.")
+              required = {"events", "sermons", "facebook_media", "testimonies", "site_settings", "resource_links"}
+              tables = {row[0] for row in connection.execute("SELECT name FROM sqlite_master WHERE type IN ('table','view')")}
+              missing = required - tables
+              if missing:
+                  raise SystemExit(f"SQLite database is missing required tables/views: {sorted(missing)}")
+          print("SQLite build, integrity, schema, approval gates, and test fixtures passed.")
+          PY
       - name: Validate website source and CMS data
         run: |
           test -s index.html
@@ -61,6 +81,10 @@ jobs:
           node --check /tmp/church-inline.js
           test -s bible.html
           test -s prayer.html
+          test -s testimonies.html
+          test -s media.html
+          test -s service-worker.js
+          test -s manifest.webmanifest
           test -s scripts/validate-site.mjs
           node scripts/validate-site.mjs
       - name: Configure Pages
