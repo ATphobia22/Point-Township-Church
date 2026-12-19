@@ -69,6 +69,19 @@ class ChurchDatabaseTests(unittest.TestCase):
                 self.assertEqual(connection.execute("SELECT COUNT(*) FROM public_testimonies").fetchone()[0], 1)
                 self.assertEqual(connection.execute("SELECT title FROM public_testimonies").fetchone()[0], "Grace in a hard season")
                 self.assertEqual(connection.execute("SELECT value FROM site_settings WHERE key='facebook_page_url'").fetchone()[0], fixture["facebook_page_url"])
+                self.assertEqual(connection.execute("SELECT COUNT(*) FROM resource_links").fetchone()[0], 15)
+                self.assertEqual(
+                    connection.execute("SELECT url FROM resource_links WHERE resource_id='our-daily-bread-podcast'").fetchone()[0],
+                    "https://www.odbm.org/en/podcasts",
+                )
+                self.assertEqual(
+                    connection.execute("SELECT url FROM resource_links WHERE resource_id='odbm-bible-engagement'").fetchone()[0],
+                    "https://www.odbm.org/en/church/bible-engagement",
+                )
+                self.assertEqual(
+                    connection.execute("SELECT url FROM resource_links WHERE resource_id='artos-academy'").fetchone()[0],
+                    "https://www.odbm.org/en/artos-academy",
+                )
 
     def test_empty_initial_content_builds_a_valid_database(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

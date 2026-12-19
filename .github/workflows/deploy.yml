@@ -1,6 +1,8 @@
 name: Deploy Point Township Church website
 on:
   push:
+    branches: [main, odbm-resources-podcast-integration]
+  pull_request:
     branches: [main]
   workflow_dispatch:
 permissions:
@@ -8,7 +10,7 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: github-pages
+  group: github-pages-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   build:
@@ -83,6 +85,7 @@ jobs:
           test -s prayer.html
           test -s testimonies.html
           test -s media.html
+          test -s resources.html
           test -s service-worker.js
           test -s manifest.webmanifest
           test -s scripts/validate-site.mjs
@@ -96,6 +99,7 @@ jobs:
         with:
           path: .
   deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
