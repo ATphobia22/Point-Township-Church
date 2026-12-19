@@ -16,25 +16,49 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Validate static site
+      - name: Validate website source and CMS data
         run: |
           test -s index.html
           python - <<'PY'
+          import json
+          import re
           from html.parser import HTMLParser
           from pathlib import Path
+
           class Validator(HTMLParser):
               def error(self, message):
                   raise RuntimeError(message)
-          parser = Validator()
-          parser.feed(Path("index.html").read_text(encoding="utf-8"))
-          parser.close()
+
           html = Path("index.html").read_text(encoding="utf-8")
-          required = ["<title>", 'id="main"', 'id="worship"', 'id="ministries"', 'id="contact"', "12611 Bonebank"]
+          parser = Validator()
+          parser.feed(html)
+          parser.close()
+
+          required = [
+              "<title>", 'id="main"', 'id="worship"', 'id="ministries"',
+              'id="events"', 'id="media"', 'id="beyond"', 'id="visit"',
+              'id="contact"', "12611 Bonebank Road", "424 Vine Street",
+              "profile.php?id=100090267905359"
+          ]
           missing = [item for item in required if item not in html]
           if missing:
-              raise SystemExit(f"Missing required site content: {missing}")
-          print("HTML structure and required content checks passed.")
+              raise SystemExit(f"Missing required website content: {missing}")
+          if 'id="giving"' in html or 'href="#giving"' in html:
+              raise SystemExit("The website must not contain a giving section or navigation link.")
+
+          data = json.loads(Path("content/site-content.json").read_text(encoding="utf-8"))
+          if data.get("facebook_page_url") != "https://www.facebook.com/profile.php?id=100090267905359":
+              raise SystemExit("Combined church Facebook URL is missing or incorrect.")
+          if not isinstance(data.get("events"), list) or not isinstance(data.get("sermons"), list):
+              raise SystemExit("CMS events and sermons must be JSON arrays.")
+          if not isinstance(data.get("gallery"), list):
+              raise SystemExit("CMS gallery must be a JSON array.")
+
+          scripts = re.findall(r"<script(?:\\s[^>]*)?>([\\s\\S]*?)</script>", html, flags=re.I)
+          Path("/tmp/church-inline.js").write_text("\\n".join(scripts), encoding="utf-8")
+          print("HTML, CMS JSON, navigation, ministry addresses, Facebook URL, and no-giving-section checks passed.")
           PY
+          node --check /tmp/church-inline.js
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
