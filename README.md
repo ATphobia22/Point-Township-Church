@@ -111,11 +111,7 @@ For the 2026–27 season (Gospel of John):
    church schedule), safeguarding/privacy notes, and official Nazarene and
    district links.
 
-Important honesty note: these are **practice resources, not official district
-questions or scores**. Official sources currently disagree on the quiz
-translation edition (NIV 1984 vs 2011), and district rules/schedule for
-2026–27 await written confirmation, so nothing here claims competition
-alignment. Confirm details with Southwest Indiana District quiz leadership.
+Important honesty note: these remain **church-created practice resources, not official district questions or scores**. The national Q2025 rules (effective August 2024), section 4.1, specify NIV 2011 for English competition questions; NYI Connect repeats this. The separate Study the Word resource uses NIV 1984, which is not the competition edition specified in Q2025. Local district confirmation remains pending. The 2026–27 schedule PDF and live district calendar also conflict on the November 14 host (Point Township vs Northside Community) and March 13 finals location (Brazil vs TBD). Current eligibility, time-zone application, registration and fees still require written district confirmation. A per-question independent reviewer sign-off is also outstanding. See the [complete schedule, source notes and confirmation status](quizzing.html#district-season), [leadership email and response tracker](docs/teen-bible-quizzing-leadership-confirmation-2026-27.md), and [question-by-question review register](docs/teen-bible-quizzing-review-register-2026-27.md).
 
 ### Offline / installable app (PWA)
 On a phone, use your browser's "Add to Home Screen" / "Install" option to
@@ -213,7 +209,11 @@ Key documents:
 - [`docs/implementation-roadmap.md`](docs/implementation-roadmap.md) — full
   redesign/delivery roadmap with honest implementation status.
 - [`docs/teen-bible-quizzing-2026-27.md`](docs/teen-bible-quizzing-2026-27.md)
-  — quizzing specification and implementation note.
+  — quizzing specification, official-source research and district schedule findings.
+- [`docs/teen-bible-quizzing-leadership-confirmation-2026-27.md`](docs/teen-bible-quizzing-leadership-confirmation-2026-27.md)
+  — ready-to-send leadership email and written-response tracker.
+- [`docs/teen-bible-quizzing-review-register-2026-27.md`](docs/teen-bible-quizzing-review-register-2026-27.md)
+  — per-question independent review ledger and sign-off gate.
 - [`docs/research-and-integrations.md`](docs/research-and-integrations.md) —
   sources, doctrine references, Facebook/media/SQLite architecture.
 
