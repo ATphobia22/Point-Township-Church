@@ -14,12 +14,6 @@ content:
       - name: facebook_live_video_url
         label: Public Facebook Live video URL
         type: string
-      - name: online_giving_url
-        label: Church-authorized online giving URL
-        type: string
-      - name: giving_provider
-        label: Giving provider name
-        type: string
       - name: current_pastor_name
         label: Current pastor name (confirm before approval)
         type: string
