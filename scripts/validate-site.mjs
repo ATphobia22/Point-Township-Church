@@ -49,6 +49,7 @@ requireText(testimonies, [
 ], "Testimony page");
 assert.ok(!/action\s*=\s*["'][^"']+["']/i.test(testimonies), "Testimony page must not silently submit to a remote endpoint.");
 assert.ok(!testimonies.includes("fetch('https://") && !testimonies.includes('fetch("https://'), "Testimony drafts must never be transmitted to an external endpoint.");
+assert.ok(!testimonies.includes("content/site-content.json"), "Testimony page must use the SQLite public view rather than reading the raw CMS JSON.");
 
 requireText(media, [
   'id="facebook-page"', 'id="facebook-videos"', 'id="live-video"', 'id="archive-list"',
