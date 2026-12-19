@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from build_database import build_database, is_facebook_video_url
+from build_database import build_database, is_facebook_video_url, safe_sermon_media_url
 
 
 class ChurchDatabaseTests(unittest.TestCase):
@@ -18,6 +18,15 @@ class ChurchDatabaseTests(unittest.TestCase):
         self.assertFalse(is_facebook_video_url("https://www.facebook.com/profile.php?id=100090267905359"))
         self.assertFalse(is_facebook_video_url("http://www.facebook.com/watch/?v=123456789"))
         self.assertFalse(is_facebook_video_url("https://example.com/watch/?v=123456789"))
+
+    def test_sermon_media_accepts_safe_local_assets_and_https_only(self) -> None:
+        self.assertEqual(safe_sermon_media_url("assets/sermon-media/sunday.mp4"), "assets/sermon-media/sunday.mp4")
+        self.assertEqual(safe_sermon_media_url("assets/sermon-media/sermon.m4a"), "assets/sermon-media/sermon.m4a")
+        self.assertEqual(safe_sermon_media_url("https://cdn.example.org/message.mp3"), "https://cdn.example.org/message.mp3")
+        self.assertFalse(safe_sermon_media_url("../private/recording.mp4"))
+        self.assertFalse(safe_sermon_media_url("assets/sermon-media/../../private.mp4"))
+        self.assertFalse(safe_sermon_media_url("http://cdn.example.org/message.mp3"))
+        self.assertFalse(safe_sermon_media_url("javascript:alert(1)"))
 
     def test_only_verified_and_consented_public_content_enters_database(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -33,7 +42,7 @@ class ChurchDatabaseTests(unittest.TestCase):
                     {"title": "Unverified Event", "date": "2026-12-26", "status": "published", "verified_by_church": False},
                 ],
                 "sermons": [
-                    {"title": "Approved Message", "media_url": "https://example.org/message.mp3", "approved": True},
+                    {"title": "Approved Message", "media_url": "assets/sermon-media/sunday.mp4", "approved": True},
                     {"title": "Unapproved Message", "media_url": "https://example.org/private.mp3", "approved": False},
                 ],
                 "facebook_media": [
@@ -53,6 +62,7 @@ class ChurchDatabaseTests(unittest.TestCase):
                 self.assertEqual(connection.execute("PRAGMA integrity_check").fetchone()[0], "ok")
                 self.assertEqual(connection.execute("SELECT COUNT(*) FROM events").fetchone()[0], 1)
                 self.assertEqual(connection.execute("SELECT COUNT(*) FROM sermons").fetchone()[0], 1)
+                self.assertEqual(connection.execute("SELECT media_url FROM sermons").fetchone()[0], "assets/sermon-media/sunday.mp4")
                 self.assertEqual(connection.execute("SELECT COUNT(*) FROM public_facebook_media").fetchone()[0], 1)
                 self.assertEqual(connection.execute("SELECT COUNT(*) FROM public_testimonies").fetchone()[0], 1)
                 self.assertEqual(connection.execute("SELECT title FROM public_testimonies").fetchone()[0], "Grace in a hard season")
