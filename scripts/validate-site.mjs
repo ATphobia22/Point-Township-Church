@@ -23,6 +23,9 @@ requireText(index, [
   "KGiJra8WZQjjZwb",
   "https://odb.org/US/"
 ], "Homepage");
+const faithArticles = index.match(/<ol class="faith-articles">([\\s\\S]*?)<\\/ol>/);
+assert.ok(faithArticles, "The homepage must include the expanded Articles of Faith.");
+assert.equal((faithArticles[1].match(/<li><strong>/g) || []).length, 16, "The homepage must summarize all 16 Nazarene Articles of Faith.");
 
 assert.ok(!index.includes('id="giving"'), "The homepage must not contain a giving section.");
 assert.ok(!index.includes('href="#giving"'), "The homepage must not link to a giving section.");
