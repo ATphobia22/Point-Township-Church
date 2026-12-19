@@ -64,6 +64,16 @@ The homepage uses Our Daily Bread's US date-based devotional URL:
 - Rights and permissions: https://ourdailybread.org/rights-and-permissions/
 
 The site generates the current date in the church's America/Chicago time zone and links directly to the publisher's devotional article. It does not scrape, reproduce, or re-host copyrighted devotional text, audio, or images. The external formats link explains the publisher's web, email, podcast, app, and print options.
+The integration is deliberately link-based rather than API-dependent:
+- `resources.html` is the local curated resource directory, linked from the homepage and primary navigation.
+- `media.html` links to the official Our Daily Bread Podcast directory at https://www.odbm.org/en/podcasts. The publisher's directory exposes its current episodes and listening options; this site does not hotlink an undocumented RSS endpoint or re-host audio.
+- The resource directory links to ODBM's official Bible Engagement collection, Discovery Series, Immerse: The Reading Bible, Center for Bible Engagement resource library, Artos Academy, and church/ministry resource hub.
+- `scripts/build_database.py` seeds the corresponding publisher links into the public `resource_links` SQLite catalogue so the static resource inventory remains available to future church tooling.
+- The daily link on the homepage uses the US date-based article route with `America/Chicago` date parts. The resource directory's daily devotion link opens the publisher's current devotional hub.
+
+ODBM's public church resources page describes these as Bible engagement and church-ministry resources, including devotional booklets, Immerse, the Center for Bible Engagement, Discovery Series, and Artos Academy. See https://www.odbm.org/en/church/bible-engagement and https://www.odbm.org/en/church.
+
+No devotional content, audio, images, or course materials are copied into this repository. The site links out to the publisher's platforms; any future reproduction, embedding, or distribution requires a separate rights review and written permission where applicable.
 
 ## GitHub repository research
 
