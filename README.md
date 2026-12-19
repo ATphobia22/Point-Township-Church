@@ -28,7 +28,7 @@ https://atphobia22.github.io/Point-Township-Church/
 - `bible.html` provides a searchable King James Version reader with chapter navigation and copyable verses (requires an internet connection to load chapter text).
 - `prayer.html` provides guided prayer and a local-only request composer. It does not store, transmit, or email prayer requests.
 - The homepage links to the Southwest Indiana District profile, Nazarene belief statements, the user-supplied 2023 Manual resource, and NDI/NMI/NYI resources.
-- Our Daily Bread is linked using its date-based daily article URL; its copyrighted devotional text is not copied onto this site.
+- The homepage links to the current Our Daily Bread devotional using the Mount Vernon local date. `media.html` links to the official Our Daily Bread Podcast directory, and `resources.html` provides a curated directory for Bible engagement, Discovery Series, Immerse, Center for Bible Engagement, and Artos Academy resources. Copyrighted devotional text, images, audio, and course content remain on the publisher’s platform; this site links out rather than re-hosting them.
 - Facebook timeline and video links remain on the combined church page; a direct public Facebook Live player can be enabled by supplying a specific video URL in the CMS.
 
 ## Accessibility and performance
@@ -72,7 +72,7 @@ This repository cannot independently approve a pastoral message, provide church-
 
 ## Media archive, testimonies, SQLite, and offline support
 
-- `media.html` contains the approved public Facebook video/reel archive and sermon player. Fourteen public reels were identified from the exact church Page using its Page-owned feed; all are linked to canonical Facebook permalink URLs. They are labelled as reels, not represented as complete worship livestreams.
+- `resources.html` is a responsive, accessible resource directory linked from the homepage and Watch & Listen page. Its outbound links are maintained by Our Daily Bread Ministries and may change; no external content is scraped or re-hosted.\n- `media.html` contains the approved public Facebook video/reel archive, Our Daily Bread Podcast link, and sermon player. Fourteen public reels were identified from the exact church Page using its Page-owned feed; all are linked to canonical Facebook permalink URLs. They are labelled as reels, not represented as complete worship livestreams.
 - The public archive uses Meta's Embedded Video Player pattern for public video posts. It does not download Facebook's temporary CDN video URLs or re-host copyrighted recordings.
 - No confirmed full-length past Sunday worship livestream permalink was found through the public feed results. Use the Page's [Videos tab](https://www.facebook.com/profile.php?id=100090267905359&sk=videos) for recordings that remain available, or add an exact public video permalink in CMS once verified.
 - Meta announced on February 19, 2025 that new Facebook Live broadcasts are retained for replay/download/share for 30 days. Older Live recordings may have been removed unless downloaded or transferred before expiration. See [Meta's storage policy](https://about.fb.com/news/2025/02/updating-our-facebook-live-video-storage-policy/).
