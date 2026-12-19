@@ -31,7 +31,7 @@ jobs:
                   raise SystemExit("The generated SQLite database failed integrity_check.")
               required = {"events", "sermons", "facebook_media", "testimonies", "site_settings", "resource_links"}
               tables = {row[0] for row in connection.execute("SELECT name FROM sqlite_master WHERE type IN ('table','view')")}
-             for view in ("public_testimonies", "public_facebook_media"):
+              for view in ("public_testimonies", "public_facebook_media"):
                   cols = {row[1] for row in connection.execute(f"PRAGMA table_info({view})")}
                   if "sort_order" not in cols:
                       raise SystemExit(f"{view} is missing sort_order; website page queries would fail.")
