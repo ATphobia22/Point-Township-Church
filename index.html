@@ -69,6 +69,7 @@ const topLink=document.getElementById('toTop');window.addEventListener('scroll',
 
 async function loadChurchContent(){
   const httpsUrl=value=>{try{const u=new URL(value);return u.protocol==="https:"?u:null}catch{return null}};
+  const safeImage=value=>{if(typeof value!=="string")return null;if(value.startsWith("/assets/church-gallery/")&&!value.split("/").includes(".."))return value;const u=httpsUrl(value);return u?u.href:null};
   const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
   const makeCard=(title,detail,extra,url,label)=>{const c=el("article","ministry");c.append(el("h3","",title),el("p","",detail));if(extra)c.append(el("p","",extra));const u=httpsUrl(url);if(u){const a=el("a","text-link",label||"Open link ↗");a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";c.append(a)}return c};
   try{
@@ -79,8 +80,14 @@ async function loadChurchContent(){
     const page=httpsUrl(data.facebook_page_url);
     const pageAnchor=document.getElementById("facebook-page-link");
     if(page&&pageAnchor)pageAnchor.href=page.href;
+    if(page){
+      const feed=el("iframe");feed.title="Point Township and Beyond the Walls Facebook updates";feed.loading="lazy";
+      feed.src="https://www.facebook.com/plugins/page.php?href="+encodeURIComponent(page.href)+"&tabs=timeline&width=500&height=560&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=true";
+      feed.style.cssText="width:100%;max-width:100%;height:560px;border:0;margin-top:20px";
+      const pageCard=pageAnchor.closest(".schedule-card");pageCard.append(feed);
+    }
     const live=httpsUrl(data.facebook_live_video_url);
-    if(live&&/(^|\\.)facebook\\.com$/i.test(live.hostname)){
+    if(live&&/(^|\.)facebook\.com$/i.test(live.hostname)){
       const frame=el("iframe");frame.title="Facebook Live video";frame.loading="lazy";frame.allow="autoplay; encrypted-media; picture-in-picture; web-share";frame.allowFullscreen=true;
       frame.src="https://www.facebook.com/plugins/video.php?href="+encodeURIComponent(live.href)+"&show_text=false&width=500";
       frame.style.cssText="width:100%;max-width:100%;height:280px;border:0;margin-top:14px";
@@ -93,7 +100,7 @@ async function loadChurchContent(){
       document.getElementById("pastor-message").textContent=pastor.body;
       document.getElementById("pastor-status").textContent="Approved welcome from "+(data.current_pastor_name||"the pastor")+".";
       const box=document.getElementById("pastor-card");box.replaceChildren();
-      if(pastor.portrait){const imageUrl=httpsUrl(pastor.portrait);if(imageUrl){const img=el("img");img.src=imageUrl.href;img.alt="Approved portrait of "+(data.current_pastor_name||"the pastor");img.loading="lazy";img.style.cssText="width:100%;max-height:320px;object-fit:cover";box.append(img)}}
+      if(pastor.portrait){const imageUrl=safeImage(pastor.portrait);if(imageUrl){const img=el("img");img.src=imageUrl;img.alt="Approved portrait of "+(data.current_pastor_name||"the pastor");img.loading="lazy";img.style.cssText="width:100%;max-height:320px;object-fit:cover";box.append(img)}}
       box.append(el("h3","",data.current_pastor_name||"Our pastor"),el("p","",data.current_pastor_title||"Pastor"));
     }
     const eventRoot=document.getElementById("event-list");eventRoot.replaceChildren();
@@ -110,8 +117,8 @@ async function loadChurchContent(){
     for(const sermon of sermons)sermonRoot.append(makeCard(sermon.title,[sermon.speaker,sermon.date,sermon.scripture].filter(Boolean).join(" · "),sermon.description,sermon.media_url,"Listen / watch ↗"));
     document.getElementById("sermon-count").textContent=sermons.length?sermons.length+" approved message"+(sermons.length===1?"":"s"):"No approved recordings published yet";
     const galleryRoot=document.querySelector("#photos .ministry-grid");galleryRoot.replaceChildren();
-    const gallery=(Array.isArray(data.gallery)?data.gallery:[]).filter(g=>g&&g.approved===true&&httpsUrl(g.image));
-    for(const photo of gallery){const c=el("article","ministry");const img=el("img");img.src=httpsUrl(photo.image).href;img.alt=photo.alt||photo.caption||"Church ministry photograph";img.loading="lazy";img.style.cssText="width:100%;height:220px;object-fit:cover";c.append(img);if(photo.caption)c.append(el("p","",photo.caption));galleryRoot.append(c)}
+    const gallery=(Array.isArray(data.gallery)?data.gallery:[]).filter(g=>g&&g.approved===true&&safeImage(g.image));
+    for(const photo of gallery){const c=el("article","ministry");const img=el("img");img.src=safeImage(photo.image);img.alt=photo.alt||photo.caption||"Church ministry photograph";img.loading="lazy";img.style.cssText="width:100%;height:220px;object-fit:cover";c.append(img);if(photo.caption)c.append(el("p","",photo.caption));galleryRoot.append(c)}
     if(!gallery.length)galleryRoot.append(makeCard("Church-owned photos","Approved church photographs will appear here after image rights and participant or parental consent are confirmed.",""));
   }catch(error){console.warn("Church CMS content unavailable; static page remains usable.",error)}
 }
