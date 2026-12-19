@@ -52,14 +52,22 @@ assert.ok(!testimonies.includes("fetch('https://") && !testimonies.includes('fet
 
 requireText(media, [
   'id="facebook-page"', 'id="facebook-videos"', 'id="live-video"', 'id="archive-list"',
-  "public_facebook_media", "plugins/video.php", "video_url",
-  "February 19, 2025", "about.fb.com/news/2025/02/updating-our-facebook-live-video-storage-policy"
+  'id="sermon-library"', 'id="sermon-status"', "public_facebook_media", "FROM sermons ORDER BY",
+  "plugins/video.php", "video_url", "February 19, 2025",
+  "about.fb.com/news/2025/02/updating-our-facebook-live-video-storage-policy"
 ], "Media archive");
 assert.ok(media.includes("profile.php?id=100090267905359"), "Media page must point at the supplied Facebook Page.");
 
 assert.ok(Array.isArray(cms.facebook_media), "CMS Facebook media must be an array.");
 assert.ok(Array.isArray(cms.testimonies), "CMS testimonies must be an array.");
-assert.equal(cms.facebook_media.length, 0, "Unverified Facebook video IDs must not be invented or preloaded.");
+assert.equal(cms.facebook_media.length, 14, "The archive should include the fourteen discovered public church reels.");
+assert.equal(new Set(cms.facebook_media.map(item => item.video_url)).size, 14, "The church video archive must not contain duplicate permalinks.");
+for (const item of cms.facebook_media) {
+  assert.equal(item.media_type, "reel", "The discovered Facebook clips must not be mislabelled as livestreams.");
+  assert.equal(item.verified_by_church, true, "A Page-authored reel must be source-verified.");
+  assert.equal(item.approved, true, "The Page owner requested the existing public videos to be included.");
+  assert.match(item.video_url, /^https:\/\/www\.facebook\.com\/reel\/\d+$/, "Only exact canonical Facebook reel URLs may be embedded.");
+}
 assert.equal(cms.testimonies.length, 0, "No private or fabricated testimony may be preloaded.");
 
 for (const [path, html] of [
@@ -74,6 +82,7 @@ new Function(serviceWorker);
 assert.ok(manifest.start_url === "./" && manifest.scope === "./" && manifest.display === "standalone", "PWA manifest must have a valid project-scoped standalone configuration.");
 assert.ok(serviceWorker.includes("api.getbible.net") && serviceWorker.includes("church.sqlite"), "Service worker must cache the Bible API and church database.");
 assert.ok(serviceWorker.includes("./testimonies.html") && serviceWorker.includes("./media.html"), "Service worker must precache the new church pages.");
+assert.ok(existsSync("scripts/prepare-church-media.sh"), "The FFmpeg media preparation utility must exist.");
 assert.ok(existsSync("data/church.sqlite") && statSync("data/church.sqlite").size > 1000, "CI must build the deployable SQLite content database.");
 
 console.log("Website validation passed: 16 Nazarene Articles of Faith, KJV, prayer, testimonies, verified media embeds, SQLite archive, PWA/offline shell, live clock, CMS arrays, and no-giving policy.");
