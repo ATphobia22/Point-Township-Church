@@ -1,7 +1,7 @@
 name: Deploy Point Township Church website
 on:
   push:
-    branches: [main]
+    branches: [main, odbm-resources-podcast-integration]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -99,7 +99,7 @@ jobs:
         with:
           path: .
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
