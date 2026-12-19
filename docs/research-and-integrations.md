@@ -1,0 +1,115 @@
+# Research and integration notes
+
+Research date: 2026-12-19
+
+This document records the public sources reviewed and the implementation decisions for Point Township Church of the Nazarene. It distinguishes denominational teaching from local church information and third-party software examples.
+
+## Local church and district facts
+
+Primary profile:
+- Southwest Indiana District, Point Township: https://www.swidnazarene.org/point-township
+- Published district details reviewed: Lead Pastor Rev. Bryan Thompson (Ashley); 12611 Bonebank Road, Mount Vernon, IN 47620; (812) 838-5182.
+- The district lists Point Township within its Evansville mission area and identifies Beyond the Walls as a parent-affiliated congregation.
+- Local worship schedule and ministry details on this site are based on church-provided material and should be reconfirmed by church leadership before publication or schedule changes.
+
+## Nazarene doctrine, identity, and ministry method
+
+Official denominational references:
+- What We Believe: https://nazarene.org/what-we-believe/
+- Wesleyan Tradition: https://nazarene.org/wesleyan-tradition/
+- Articles of Faith: https://nazarene.org/resources/articles-of-faith/
+- 2023 Manual resource supplied for this project: https://resources.nazarene.org/index.php/s/KGiJra8WZQjjZwb?dir=/&editing=false&openfile=true
+- Direct Manual PDF: https://resources.nazarene.org/index.php/s/KGiJra8WZQjjZwb/download/2023%20Manual.pdf
+- Southwest Indiana District overview: https://www.swidnazarene.org/what-is-a-nazarene
+
+The public site summarizes the denominational mission as making Christlike disciples in the nations and describes Nazarene identity through three core values: Christian, holiness, and missional. It explains the Wesleyan-Holiness understanding of holiness as Christlikeness and gives an introductory summary of the denomination's Articles of Faith: the Triune God, inspired Scriptures, humanity's fallen condition, Christ's atonement for all, repentance and faith, justification/new birth, entire sanctification, the Spirit's witness, Christ's return, resurrection, and final judgment.
+
+The methodology summary is based on the official denominational description of corporate worship, evangelism, compassionate ministry, Christian nurture/discipleship, and education for Christian service. The website does not present this summary as a local Point Township policy or replace the official Articles of Faith or Manual.
+
+District ministry references:
+- NDI / discipleship: https://www.swidnazarene.org/ndi
+- The Discipleship Place: https://discipleshipplace.org/
+- NMI / missions: https://www.swidnazarene.org/nimi
+- NYI / youth: https://www.swidnazarene.org/nyi
+
+The local NDI, NMI, and NYI links provide visitors with district-specific material. They are navigation links, not a claim that any specific local group is currently meeting on a new schedule.
+
+## Bible reader
+
+Implemented in `bible.html`:
+- King James Version with 66-book and chapter navigation.
+- Previous/next chapter controls, search within the displayed chapter, and copy-verse buttons.
+- Chapter data is retrieved from GetBible's KJV endpoint: https://api.getbible.net/v2/kjv/{book_number}/{chapter_number}.json
+- The reader renders external text with DOM `textContent`, validates the response shape, caches loaded chapters for the current page session, and provides a Bible Gateway fallback link.
+- A network connection is required to load a chapter from the API. This is not an offline Bible bundle.
+
+The site identifies the KJV as public domain in the United States. The external GetBible service is a data provider and is not represented as an official Church of the Nazarene product.
+
+## Prayer page and privacy
+
+Implemented in `prayer.html`:
+- Guided prayer prompts using Adoration, Confession, Thanksgiving, Supplication, and Listening as a practical devotional structure.
+- Prayer themes for neighbours, families and children, Beyond the Walls, church leaders, and the wider world.
+- A request composer with a copy-to-clipboard action.
+- The request text is not submitted to a server, stored in a database, or emailed. Visitors choose whether to share it by calling the church or using its public Facebook page.
+- Users are advised not to send highly sensitive information through public social platforms and to call the church for a private conversation.
+
+A moderated prayer inbox or prayer wall would require an authorized church workflow, privacy policy, access controls, retention decisions, moderation ownership, and appropriate secure hosting. It has deliberately not been simulated with a static form.
+
+## Our Daily Bread
+
+The homepage uses Our Daily Bread's US date-based devotional URL:
+- Today's article pattern: https://odb.org/US/YYYY/MM/DD
+- Official formats information: https://www.odbm.org/en-GB/ministry-help-centre/general-questions/daily-devotional-formats
+- Rights and permissions: https://ourdailybread.org/rights-and-permissions/
+
+The site generates the current date in the church's America/Chicago time zone and links directly to the publisher's devotional article. It does not scrape, reproduce, or re-host copyrighted devotional text, audio, or images. The external formats link explains the publisher's web, email, podcast, app, and print options.
+
+## GitHub repository research
+
+Research covered GitHub's `church-of-the-nazarene` topic and direct public search for church website source repositories. The topic page reported nine matching public repositories when reviewed:
+- https://github.com/pghnaz/pghnaz.org — Pittsburgh District Church of the Nazarene website; MIT-licensed Eleventy/static-site project.
+- https://github.com/pghnaz/caimhoff — Eleventy theme used by the Pittsburgh District site.
+- https://github.com/loopnaz/loopnaz.org — Church of the Nazarene in the Loop; static Eleventy site; MIT license.
+- https://github.com/pghnaz/nyi.pghnaz.org — Pittsburgh District NYI site.
+- https://github.com/pghnaz/nmi.pghnaz.org — Pittsburgh District NMI site.
+- https://github.com/pghnaz/pdlc.pghnaz.org — Pittsburgh District Learning Center site.
+- https://github.com/pghnaz/sdmi.pghnaz.org — Pittsburgh District Sunday School and Discipleship Ministries International site.
+- https://github.com/pghnaz/mcnc.pghnaz.org — Mt. Chestnut Nazarene Center site.
+- https://github.com/pghnaz/branding — Pittsburgh District branding assets.
+
+Additional Nazarene-specific repositories discovered by searching repo descriptions and README content:
+- https://github.com/F-Wihogora/Nazaren-church — Next.js / MongoDB Nazarene church website concept with sermons, events, prayer requests, ministry administration, and visitor registration. Its README describes the project as all rights reserved; no source code was copied.
+- https://github.com/nazatech/site — Gatsby site for Igreja do Nazareno Central de Barueri, Brazil; no license was verified in the research result, so no source code was copied.
+
+Broader church-site projects reviewed for feature patterns:
+- https://github.com/t-rhex/OpenSourceChurchTemplate — MIT-licensed responsive church template; watch page, live stream, sermon archive/playlists, event calendar, volunteer opportunities.
+- https://github.com/ChurchApps/B1App — MIT-licensed public-facing church app/site builder with streaming and church-service integrations.
+- https://github.com/AwadeDimitri/church-app — MIT-licensed offline-first church PWA concept with Bible, prayer, sermons, events, and daily verse features.
+- https://github.com/leveo/church4christ — GPL-3.0 church CMS/management concept with private prayer care, sermons, events, roles, and multilingual public pages. Only product concepts were considered; no GPL source code was copied.
+- https://github.com/dwahrens/church-pwa-website — church PWA/management concept featuring livestream, sermons, devotionals, events, and prayer requests.
+- https://github.com/geginj20/heavenly-kingdom-network — MIT-licensed Bible, prayer wall, sermon, and events concept.
+
+These are discovery results rather than an assertion that every public GitHub repository was located. A repository's presence in search results does not mean its code is maintained, secure, or suitable for deployment. Code reuse requires checking each repository's current license, dependencies, security posture, and fit before copying any implementation.
+
+## Ideas adopted for Point Township
+
+- Dedicated Bible reading page with book/chapter navigation.
+- Prayer page with a clear privacy boundary and non-transmitting prayer request composer.
+- Distinct faith, district-resource, discipleship, mission, and youth sections.
+- Facebook timeline and direct video-tab access for live/recent broadcast discovery.
+- CMS-gated events, sermons, pastoral message, and photo publishing already present in the site.
+- Church-local date/time clock, with timezone explicitly set to America/Chicago.
+- Links to the Our Daily Bread publisher's date-based daily devotional and official formats guidance.
+
+## Integrations intentionally kept external or awaiting approval
+
+- Facebook Live: the page timeline/videos tab is linked and embedded. A dedicated embedded player requires a specific public video URL supplied through CMS; a Page timeline alone does not guarantee that Facebook exposes the current live video as a standalone video embed.
+- Our Daily Bread: external link only because the devotional text and media are copyrighted and its publisher provides a permission process for reuse.
+- Prayer request processing: no backend endpoint, email account, moderator rota, or secure private storage was supplied, so the page does not claim to deliver prayer submissions.
+- Pastoral welcome, sermons, events, and gallery: continue to require church approval and verified source material in CMS before appearing publicly.
+- No online giving, payment form, giving URL, or donation integration is present.
+
+## Design and license boundary
+
+The current site remains a static, low-dependency GitHub Pages website. Repository research informed feature selection and content organization only. No third-party church website source code, proprietary content, photos, sermons, devotional material, or brand assets were copied into this repository.
