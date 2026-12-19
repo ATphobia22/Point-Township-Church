@@ -215,11 +215,7 @@ def build_database(source_path: Path = DEFAULT_SOURCE, output_path: Path = DEFAU
                 )
 
             for index, item in enumerate(testimonies):
-                if not (
-                    truth(item.get("approved"))
-                    and truth(item.get("consent_publication"))
-                    and item.get("status") == "published"
-                ):
+                if not (truth(item.get("approved")) and truth(item.get("consent_publication"))):
                     continue
                 title = text(item.get("title"))
                 body = text(item.get("body"))
