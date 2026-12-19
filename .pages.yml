@@ -147,7 +147,7 @@ content:
             label: Display order
             type: number
       - name: testimonies
-        label: Approved public testimonies
+        label: PUBLIC testimonies only — enter content only after written publication consent and church approval
         type: object
         list: true
         fields:
@@ -165,9 +165,6 @@ content:
             type: string
           - name: published_at
             label: Publication date (YYYY-MM-DD)
-            type: string
-          - name: status
-            label: Publication status (draft or published)
             type: string
           - name: consent_publication
             label: Written consent to publish confirmed
