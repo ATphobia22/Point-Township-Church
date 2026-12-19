@@ -1,0 +1,36 @@
+name: Submit a church event
+description: Submit an event for church leadership review before publication.
+title: "[Event submission]: "
+labels: ["content-review", "event"]
+body:
+  - type: input
+    id: event-title
+    attributes:
+      label: Event title
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date and time
+      description: Include timezone and any recurring schedule.
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Location
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Event details
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: Church contact for confirmation
+    validations:
+      required: true
