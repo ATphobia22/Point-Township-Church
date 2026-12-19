@@ -205,12 +205,13 @@ def build_database(source_path: Path = DEFAULT_SOURCE, output_path: Path = DEFAU
                 identity = text(item.get("id")) or video_url
                 connection.execute(
                     """INSERT INTO facebook_media
-                    (media_id,title,description,published_at,video_url,media_type,verified_by_church,approved,sort_order)
-                    VALUES (?,?,?,?,?,?,1,1,?)""",
+                    (media_id,title,description,published_at,video_url,media_type,metadata_verified,verified_by_church,approved,sort_order)
+                    VALUES (?,?,?,?,?,?,?,1,1,?)""",
                     (
                         stable_id("facebook", item, identity), title,
                         text(item.get("description")), text(item.get("published_at")),
-                        video_url, media_type, int(item.get("sort_order") if item.get("sort_order") is not None else index),
+                        video_url, media_type, int(truth(item.get("metadata_verified", True))),
+                        int(item.get("sort_order") if item.get("sort_order") is not None else index),
                     ),
                 )
 
