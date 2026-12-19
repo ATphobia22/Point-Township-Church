@@ -113,3 +113,70 @@ These are discovery results rather than an assertion that every public GitHub re
 ## Design and license boundary
 
 The current site remains a static, low-dependency GitHub Pages website. Repository research informed feature selection and content organization only. No third-party church website source code, proprietary content, photos, sermons, devotional material, or brand assets were copied into this repository.
+
+
+## Facebook Page media discovery and archive
+
+Research was performed against the exact Page supplied by the church:
+- Page: https://www.facebook.com/profile.php?id=100090267905359
+- Official Page identity returned by the public provider: Point Township Church of the Nazarene / Beyond the Walls Ministries; Page ID 100090267905359.
+- Public reel feed provider: ScrapeCreators Facebook profile reels (via the Alexandria provider catalogue). The first two pages returned 20 reel items; the canonical reel links and dates were checked against the expected Page author ID before adding the 14 selected clips to `content/site-content.json`.
+- Media page: `media.html`; SQLite table/view: `facebook_media` / `public_facebook_media`.
+- Only canonical public permalinks such as `https://www.facebook.com/reel/{id}` are stored. Temporary signed `fbcdn.net` MP4 delivery URLs are intentionally not stored because they expire and bypass Meta's own player.
+- Meta's official Embedded Video Player docs state that public video posts by a Page or person can be embedded; the site uses the player pattern rather than Graph API `embed_html`: https://developers.facebook.com/docs/plugins/embedded-video-player/
+- Meta's Live storage policy announced February 19, 2025 describes 30-day retention for new Live videos: https://about.fb.com/news/2025/02/updating-our-facebook-live-video-storage-policy/
+
+### Identified public reels included
+
+| Reel title | Original post date | Canonical Page URL |
+|---|---|---|
+| Church Reel · December 6, 2026 | 2026-12-06 | https://www.facebook.com/reel/1715032780212882 |
+| Fall Party Announcement | 2024-11-19 | https://www.facebook.com/reel/1066712591763988 |
+| Come Let Us Worship | 2023-12-10 | https://www.facebook.com/reel/321139770740301 |
+| Trust Jesus | 2023-10-11 | https://www.facebook.com/reel/6631583356964659 |
+| How Will You Choose? | 2023-05-10 | https://www.facebook.com/reel/1032927751021764 |
+| Good Friday Service & Celebrate Jesus Play | 2023-03-31 | https://www.facebook.com/reel/1160450707910595 |
+| Run For Jesus | 2023-03-17 | https://www.facebook.com/reel/595537899286540 |
+| Jesus Is The Messiah | 2023-03-17 | https://www.facebook.com/reel/967504564614479 |
+| Surrender | 2023-03-17 | https://www.facebook.com/reel/6195177807194911 |
+| Tell Somebody | 2023-03-17 | https://www.facebook.com/reel/710143784179617 |
+| Wonderful Name | 2023-03-17 | https://www.facebook.com/reel/731581315222791 |
+| Prayer Initiative | 2023-03-17 | https://www.facebook.com/reel/3470762893250433 |
+| Rainbow | 2023-03-17 | https://www.facebook.com/reel/810490760490933 |
+| A Life of Prayer | 2023-02-16 | https://www.facebook.com/reel/736654391171752 |
+
+These are Page-authored reels and short-form clips. They are not represented as 14 complete Sunday service livestream replays. The public provider did not supply a verified full-length historical worship livestream URL. The public video permalink archive is extensible through Pages CMS when a specific stream is located and confirmed.
+
+Reels that appeared to feature named children or a baptism were not added from the text metadata alone because the church's current participant/parental media consent could not be verified from the feed response. The archive uses no Facebook CDN hotlinks, and it does not download or rehost Facebook media.
+
+## SQLite architecture and hosting boundary
+
+- Schema: `db/schema.sql`.
+- Source of truth: `content/site-content.json`.
+- Builder: `scripts/build_database.py`, stdlib SQLite, temporary DB generation, integrity check, atomic replace.
+- Output: `data/church.sqlite`, built in the Pages workflow before artifact upload.
+- Public views: `public_facebook_media` only includes media with both approval flags true; `public_testimonies` only includes records with approval and publication consent true.
+- CI fixtures exercise event verification, sermon approval, canonical Facebook video URL validation, publication consent, and SQLite integrity.
+- GitHub Pages is static. The published DB is public and read-only; there is no shared web write endpoint. Visitor forms for prayer/testimony are client-local copy helpers only.
+- Never store a visitor's unapproved testimony, private prayer, pastoral notes, or confidential personal information in the public CMS JSON file. The JSON file is public repository content. Church staff must receive submissions through a private, church-approved channel and only add publication-ready, consented, leadership-approved stories to the public content file.
+- A secure direct-submission workflow would require an authenticated server-side endpoint, access control, moderation ownership, a retention policy, and private database access; none is provisioned by GitHub Pages alone.
+
+## Local sermon media pipeline
+
+`scripts/prepare-church-media.sh` uses the locally installed FFmpeg/ffprobe toolchain to normalize church-owned recordings into:
+- MP4 H.264/AAC with `+faststart`, or M4A/AAC for audio-only files.
+- A JPEG poster for video.
+- A full FFprobe JSON sidecar containing stream/format metadata.
+
+Output is under `assets/sermon-media/`; the script prints the relative CMS `media_url`. Media must be uploaded/committed by an authorized maintainer, and then entered in Pages CMS with sermon approval metadata. There is no automated download from Facebook or auto-publication.
+
+## Owned/forked repository inspection
+
+These user-owned forks were inspected as applicable:
+- https://github.com/ATphobia22/agent-skills — fork of addyosmani/agent-skills (MIT). Its spec/plan/build/test/review/ship lifecycle informed the quality-gate sequencing.
+- https://github.com/ATphobia22/FFmpeg — fork of FFmpeg/FFmpeg. Its upstream FFmpeg toolchain informed the local media preparation workflow; no FFmpeg source was copied or bundled.
+- https://github.com/ATphobia22/FFmpeg.AutoGen — .NET FFmpeg bindings fork (MIT); not used because the church site is static HTML/JavaScript.
+- https://github.com/ATphobia22/ai-ready-website — Firecrawl/Next.js audit tool fork requiring API credentials and separate server runtime; not integrated into GitHub Pages.
+- https://github.com/ATphobia22/3dvideo — 3D Gaussian-splatting project fork; unrelated to the church website runtime.
+
+No code was copied from these forks; existing project/README workflows informed engineering choices. The current public site remains framework-free and static, with the Python SQLite builder and FFmpeg helper used only by maintainers/CI.
