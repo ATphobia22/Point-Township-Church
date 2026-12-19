@@ -61,6 +61,26 @@ def safe_https_url(value: object) -> str:
     return candidate
 
 
+def safe_sermon_media_url(value: object) -> str:
+    """Allow HTTPS hosts or a safe repository-local sermon media path."""
+    candidate = text(value)
+    if not candidate:
+        return ""
+    parsed = urlsplit(candidate)
+    if parsed.scheme == "https" and parsed.hostname and not parsed.username and not parsed.password:
+        return candidate
+    if (
+        parsed.scheme == ""
+        and parsed.netloc == ""
+        and parsed.query == ""
+        and parsed.fragment == ""
+        and candidate.startswith("assets/sermon-media/")
+        and ".." not in candidate.split("/")
+        and candidate.lower().endswith((".mp4", ".webm", ".mp3", ".m4a", ".ogg", ".wav"))
+    ):
+        return candidate
+    return ""
+
 def is_facebook_video_url(value: object) -> bool:
     candidate = safe_https_url(value)
     if not candidate:
@@ -157,7 +177,7 @@ def build_database(source_path: Path = DEFAULT_SOURCE, output_path: Path = DEFAU
                 if not truth(item.get("approved")):
                     continue
                 title = text(item.get("title"))
-                media_url = safe_https_url(item.get("media_url"))
+                media_url = safe_sermon_media_url(item.get("media_url"))
                 if not title or not media_url:
                     continue
                 identity = text(item.get("id")) or f"{title}|{media_url}"
@@ -179,7 +199,7 @@ def build_database(source_path: Path = DEFAULT_SOURCE, output_path: Path = DEFAU
                 video_url = text(item.get("video_url"))
                 if not title or not is_facebook_video_url(video_url):
                     continue
-                media_type = text(item.get("media_type"), "live_replay")
+                media_type = text(item.get("media_type")) or "live_replay"
                 if media_type not in {"live_replay", "video", "reel"}:
                     raise ValueError(f"Unsupported Facebook media_type: {media_type}")
                 identity = text(item.get("id")) or video_url
@@ -190,7 +210,7 @@ def build_database(source_path: Path = DEFAULT_SOURCE, output_path: Path = DEFAU
                     (
                         stable_id("facebook", item, identity), title,
                         text(item.get("description")), text(item.get("published_at")),
-                        video_url, media_type, int(item.get("sort_order", index)),
+                        video_url, media_type, int(item.get("sort_order") if item.get("sort_order") is not None else index),
                     ),
                 )
 
