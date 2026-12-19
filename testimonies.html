@@ -83,19 +83,9 @@ async function loadTestimonies(){
     database.close();
     renderStories(rows);
     statusNode.textContent=rows.length+" approved public "+(rows.length===1?"testimony":"testimonies")+" loaded from the church content database.";
-  }catch(databaseError){
-    try{
-      const response=await fetch(new URL("content/site-content.json",PAGE_URL),{cache:"no-store"});
-      if(!response.ok)throw databaseError;
-      const data=await response.json();
-      const rows=(Array.isArray(data.testimonies)?data.testimonies:[])
-        .filter(item=>item&&item.status==="published"&&item.approved===true&&item.consent_publication===true);
-      renderStories(rows);
-      statusNode.textContent="Loaded approved stories from the website content fallback.";
-    }catch{
-      renderStories([]);
-      statusNode.textContent="The public testimony library is temporarily unavailable. Please try again when you are online.";
-    }
+  }catch{
+    renderStories([]);
+    statusNode.textContent="The approved testimony database is temporarily unavailable. Please try again when you are online.";
   }
 }
 
