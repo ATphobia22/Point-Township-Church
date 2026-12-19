@@ -35,7 +35,7 @@ https://atphobia22.github.io/Point-Township-Church/
 
 Semantic landmarks, skip navigation, keyboard-operable mobile navigation, responsive layouts, lazy-loaded secondary photography, reduced-motion support, descriptive links, and no required client-side framework.
 
-## Verified public contact details
+Further research notes, source links, Nazarene doctrine summary, external integrations, and GitHub repository review are documented in [`docs/research-and-integrations.md`](docs/research-and-integrations.md).\n\n## Verified public contact details
 
 12611 Bonebank Road, Mount Vernon, IN 47620 · (812) 838-5182
 
