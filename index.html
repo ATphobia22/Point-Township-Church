@@ -205,7 +205,7 @@ async function loadChurchContent(){
       document.getElementById("pastor-message").textContent=pastor.body;
       document.getElementById("pastor-status").textContent="Approved welcome from "+(data.current_pastor_name||"the pastor")+".";
       const box=document.getElementById("pastor-card");box.replaceChildren();
-      if(pastor.portrait){const imageUrl=safeImage(pastor.portrait);if(imageUrl){const img=el("img");img.src=imageUrl;img.alt="Approved portrait of "+(data.current_pastor_name||"the pastor");img.loading="lazy";img.style.cssText="width:100%;max-height:320px;object-fit:cover";box.append(img)}}
+      if(pastor.portrait){const imageUrl=safeImage(pastor.portrait);if(imageUrl){const img=el("img");img.src=imageUrl;img.alt=(data.current_pastor_name||"The pastor")+" and his wife Ashley";img.loading="lazy";img.style.cssText="width:100%;max-height:420px;object-fit:cover;object-position:center top";box.append(img)}}
       box.append(el("h3","",data.current_pastor_name||"Our pastor"),el("p","",data.current_pastor_title||"Pastor"));
     }
     const eventRoot=document.getElementById("event-list");eventRoot.replaceChildren();
@@ -224,7 +224,7 @@ async function loadChurchContent(){
     document.getElementById("sermon-count").textContent=sermons.length?sermons.length+" approved message"+(sermons.length===1?"":"s"):"No approved recordings published yet";
     const galleryRoot=document.querySelector("#photos .ministry-grid");galleryRoot.replaceChildren();
     const gallery=(Array.isArray(data.gallery)?data.gallery:[]).filter(g=>g&&g.approved===true&&safeImage(g.image));
-    for(const photo of gallery){const c=el("article","ministry");const img=el("img");img.src=safeImage(photo.image);img.alt=photo.alt||photo.caption||"Church ministry photograph";img.loading="lazy";img.style.cssText="width:100%;height:220px;object-fit:cover";c.append(img);if(photo.caption)c.append(el("p","",photo.caption));galleryRoot.append(c)}
+    for(const photo of gallery){const c=el("article","ministry");const img=el("img");img.src=safeImage(photo.image);img.alt=photo.alt||photo.caption||"Church ministry photograph";img.loading="lazy";img.style.cssText="width:100%;height:220px;object-fit:cover;object-position:center";c.append(img);if(photo.caption)c.append(el("p","",photo.caption));galleryRoot.append(c)}
     if(!gallery.length)galleryRoot.append(makeCard("Church-owned photos","Approved church photographs will appear here after image rights and participant or parental consent are confirmed.",""));
   }catch(error){console.warn("Church CMS content unavailable; static page remains usable.",error)}
 }

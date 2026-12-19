@@ -7,7 +7,7 @@
   "pastor_welcome": {
     "title": "A welcome from Point Township",
     "body": "We are glad you are here. At Point Township, our desire is to be a church family that follows Jesus, grows in grace, and shares His love with our neighbors. Whether you are joining us for worship, looking for a place to serve, or simply taking a first step, you are welcome.",
-    "portrait": "",
+    "portrait": "assets/church-gallery/pastor-bryan-and-ashley-thompson.jpg",
     "approved": true
   },
   "events": [
@@ -80,7 +80,14 @@
       "approved": true
     }
   ],
-  "gallery": [],
+  "gallery": [
+    {
+      "image": "assets/church-gallery/point-township-church-main.jpg",
+      "alt": "Point Township Church of the Nazarene building and parking lot with the American flag flying, Mount Vernon, Indiana",
+      "caption": "Point Township Church of the Nazarene, 12611 Bonebank Road, Mount Vernon, Indiana.",
+      "approved": true
+    }
+  ],
   "facebook_media": [
     {
       "id": "reel-1715032780212882",
