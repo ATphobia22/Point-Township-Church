@@ -2,125 +2,124 @@ media:
   input: assets/church-gallery
   output: /assets/church-gallery
 content:
-  - name: events
-    label: Events
-    type: collection
-    path: content/events
-    filename: "{year}-{month}-{day}-{primary}.md"
-    view:
-      fields: [title, date, status, verified_by_church]
-      sort: [date, title]
-    fields:
-      - name: title
-        label: Event title
-        type: string
-        required: true
-      - name: date
-        label: Date
-        type: date
-        required: true
-      - name: start_time
-        label: Start time
-        type: string
-      - name: end_time
-        label: End time
-        type: string
-      - name: location
-        label: Location
-        type: string
-        required: true
-      - name: status
-        label: Status (draft or published)
-        type: string
-      - name: verified_by_church
-        label: Confirmed by church leadership
-        type: boolean
-      - name: source_url
-        label: Source URL
-        type: string
-      - name: body
-        label: Event details
-        type: rich-text
-  - name: sermons
-    label: Sermons
-    type: collection
-    path: content/sermons
-    filename: "{year}-{month}-{day}-{primary}.md"
-    view:
-      fields: [title, speaker, date, approved]
-      sort: [date, title]
-    fields:
-      - name: title
-        label: Sermon title
-        type: string
-        required: true
-      - name: speaker
-        label: Speaker
-        type: string
-      - name: date
-        label: Sermon date
-        type: date
-      - name: scripture
-        label: Scripture reference
-        type: string
-      - name: media_url
-        label: Approved audio or video URL
-        type: string
-      - name: platform
-        label: Platform
-        type: string
-      - name: approved
-        label: Approved for publication
-        type: boolean
-      - name: body
-        label: Description
-        type: rich-text
-  - name: pastor_welcome
-    label: Pastor welcome
+  - name: site_content
+    label: Website content
     type: file
-    path: content/pastor-welcome.md
-    fields:
-      - name: title
-        label: Title
-        type: string
-      - name: status
-        label: Editorial status
-        type: string
-      - name: approved
-        label: Approved by pastor
-        type: boolean
-      - name: pastor_name
-        label: Current pastor's name
-        type: string
-      - name: portrait
-        label: Approved portrait path
-        type: image
-      - name: body
-        label: Welcome message
-        type: rich-text
-  - name: site_settings
-    label: Church integrations
-    type: file
-    path: content/site-settings.yml
+    path: content/site-content.json
+    format: json
     fields:
       - name: facebook_page_url
-        label: Official Facebook Page URL
+        label: Official combined Facebook page URL
         type: string
       - name: facebook_live_video_url
         label: Public Facebook Live video URL
         type: string
       - name: online_giving_url
-        label: Approved online giving URL
+        label: Church-authorized online giving URL
         type: string
       - name: giving_provider
-        label: Giving provider
+        label: Giving provider name
         type: string
       - name: current_pastor_name
-        label: Current pastor
+        label: Current pastor name (confirm before approval)
         type: string
       - name: current_pastor_title
         label: Pastor title
         type: string
       - name: pastor_welcome_approved
-        label: Pastor welcome approved
+        label: Pastor welcome approved by pastor
         type: boolean
+      - name: pastor_welcome
+        label: Pastor welcome message
+        type: object
+        fields:
+          - name: title
+            label: Heading
+            type: string
+          - name: body
+            label: Message
+            type: text
+          - name: portrait
+            label: Approved pastor portrait
+            type: image
+          - name: approved
+            label: Approved by pastor
+            type: boolean
+      - name: events
+        label: Events
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Event title
+            type: string
+          - name: date
+            label: Date (YYYY-MM-DD)
+            type: string
+          - name: start_time
+            label: Start time
+            type: string
+          - name: end_time
+            label: End time
+            type: string
+          - name: location
+            label: Location
+            type: string
+          - name: description
+            label: Description
+            type: text
+          - name: status
+            label: Status
+            type: string
+          - name: verified_by_church
+            label: Confirmed by church leadership
+            type: boolean
+          - name: source_url
+            label: Public event source URL
+            type: string
+      - name: sermons
+        label: Sermons
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Sermon title
+            type: string
+          - name: speaker
+            label: Speaker
+            type: string
+          - name: date
+            label: Date
+            type: string
+          - name: scripture
+            label: Scripture reference
+            type: string
+          - name: media_url
+            label: Public audio or video URL
+            type: string
+          - name: platform
+            label: Platform
+            type: string
+          - name: approved
+            label: Approved for publication
+            type: boolean
+          - name: description
+            label: Description
+            type: text
+      - name: gallery
+        label: Church-owned photo gallery
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Approved image
+            type: image
+          - name: alt
+            label: Descriptive alternative text
+            type: string
+          - name: caption
+            label: Caption
+            type: string
+          - name: approved
+            label: Permissions and consent confirmed
+            type: boolean
