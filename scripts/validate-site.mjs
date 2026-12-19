@@ -69,6 +69,17 @@ for (const item of cms.facebook_media.slice(0, 14)) {
   assert.equal(item.approved, true, "The Page owner requested the existing public videos to be included.");
   assert.match(item.video_url, /^https:\/\/www\.facebook\.com\/reel\/\d+$/, "Only exact canonical Facebook reel URLs may be embedded.");
 }
+const pendingVideos = cms.facebook_media.slice(14);
+assert.equal(pendingVideos.length, 6, "Exactly six church-supplied video candidates must be listed.");
+for (const item of pendingVideos) {
+  assert.equal(item.media_type, "video", "Unverified candidates must not be labelled as livestreams or reels.");
+  assert.equal(item.metadata_verified, false, "Candidate title and date metadata must remain explicitly unverified.");
+  assert.equal(item.published_at, "", "Do not invent publication dates for candidate videos.");
+  assert.match(item.title, /details pending verification/i);
+  assert.equal(item.approved, true, "Church-supplied entries are approved for listing.");
+  assert.equal(item.verified_by_church, true, "The church supplied each permalink for this archive.");
+  assert.match(item.video_url, /^https:\/\/www\.facebook\.com\/(?:[^/]+\/videos\/\d+\/|share\/v\/[^/]+\/)/, "Each candidate must retain a Facebook video permalink.");
+}
 assert.equal(cms.testimonies.length, 0, "No private or fabricated testimony may be preloaded.");
 
 for (const [path, html] of [
