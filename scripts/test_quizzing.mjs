@@ -19,6 +19,13 @@ for (const q of Data.QUESTIONS) {
 for (let ch = 1; ch <= 21; ch += 1)
   assert.ok(Data.QUESTIONS.filter(q => q.chapter === ch).length >= 2, `chapter ${ch} coverage`);
 
+// Editorial review status must remain explicit; no self-approval or fabricated sign-off.
+for (const q of Data.QUESTIONS) {
+  assert.match(q.editorialStatus, /awaiting second-reviewer/i, q.id);
+  assert.equal(q.reviewer, "unassigned", q.id);
+  assert.equal(q.contentRevision, "2026-12-19.1", q.id);
+}
+
 // Deterministic selection
 const a = Core.selectQuestions(Data.QUESTIONS, { count: 10, seed: "fixture" }).map(q => q.id);
 const b = Core.selectQuestions(Data.QUESTIONS, { count: 10, seed: "fixture" }).map(q => q.id);
