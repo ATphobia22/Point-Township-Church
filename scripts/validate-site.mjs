@@ -7,6 +7,7 @@ const bible = read("bible.html");
 const prayer = read("prayer.html");
 const testimonies = read("testimonies.html");
 const media = read("media.html");
+const resources = read("resources.html");
 const serviceWorker = read("service-worker.js");
 const manifest = JSON.parse(read("manifest.webmanifest"));
 const cms = JSON.parse(read("content/site-content.json"));
@@ -17,7 +18,7 @@ function requireText(source, values, label) {
 
 requireText(index, [
   'id="local-date-time"', 'id="faith"', 'id="resources"', 'id="daily-bread"',
-  'href="bible.html"', 'href="prayer.html"', 'href="testimonies.html"', 'href="media.html"',
+  'href="bible.html"', 'href="prayer.html"', 'href="testimonies.html"', 'href="media.html"', 'href="resources.html"',
   'https://www.swidnazarene.org/point-township',
   'https://www.swidnazarene.org/ndi', 'https://www.swidnazarene.org/nimi',
   'https://www.swidnazarene.org/nyi', 'https://nazarene.org/what-we-believe/',
@@ -51,7 +52,16 @@ assert.ok(!/action\s*=\s*["'][^"']+["']/i.test(testimonies), "Testimony page mus
 assert.ok(!testimonies.includes("fetch('https://") && !testimonies.includes('fetch("https://'), "Testimony drafts must never be transmitted to an external endpoint.");
 assert.ok(!testimonies.includes("content/site-content.json"), "Testimony page must use the SQLite public view rather than reading the raw CMS JSON.");
 
+requireText(resources, [
+  'id="resource-daily-devotion"', 'id="resource-podcast"', 'id="resource-reading-plans"',
+  'id="resource-discovery-series"', 'id="resource-immerse"', 'id="resource-bible-engagement"',
+  'id="resource-artos-academy"', "https://www.odbm.org/en/church/bible-engagement",
+  "https://www.odbm.org/en/podcasts", 'target="_blank"', 'rel="noopener noreferrer"'
+], "External Bible study resources");
+
 requireText(media, [
+  'id="odbm-podcast"', 'https://www.odbm.org/en/podcasts', 'href="resources.html"',
+
   'id="facebook-page"', 'id="facebook-videos"', 'id="live-video"', 'id="archive-list"',
   'id="sermon-library"', 'id="sermon-status"', "public_facebook_media", "FROM sermons ORDER BY",
   "plugins/video.php", "video_url", "February 19, 2025",
@@ -84,7 +94,7 @@ assert.equal(cms.testimonies.length, 0, "No private or fabricated testimony may 
 
 for (const [path, html] of [
   ["index.html", index], ["bible.html", bible], ["prayer.html", prayer],
-  ["testimonies.html", testimonies], ["media.html", media], ["offline.html", read("offline.html")]
+  ["testimonies.html", testimonies], ["media.html", media], ["resources.html", resources], ["offline.html", read("offline.html")]
 ]) {
   const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].map(match => match[1]).filter(script => script.trim());
   for (const script of scripts) new Function(script);
@@ -93,8 +103,8 @@ for (const [path, html] of [
 new Function(serviceWorker);
 assert.ok(manifest.start_url === "./" && manifest.scope === "./" && manifest.display === "standalone", "PWA manifest must have a valid project-scoped standalone configuration.");
 assert.ok(serviceWorker.includes("api.getbible.net") && serviceWorker.includes("church.sqlite"), "Service worker must cache the Bible API and church database.");
-assert.ok(serviceWorker.includes("./testimonies.html") && serviceWorker.includes("./media.html"), "Service worker must precache the new church pages.");
+assert.ok(serviceWorker.includes("./testimonies.html") && serviceWorker.includes("./media.html") && serviceWorker.includes("./resources.html"), "Service worker must precache the new church pages.");
 assert.ok(existsSync("scripts/prepare-church-media.sh"), "The FFmpeg media preparation utility must exist.");
 assert.ok(existsSync("data/church.sqlite") && statSync("data/church.sqlite").size > 1000, "CI must build the deployable SQLite content database.");
 
-console.log("Website validation passed: 16 Nazarene Articles of Faith, KJV, prayer, testimonies, verified media embeds, SQLite archive, PWA/offline shell, live clock, CMS arrays, and no-giving policy.");
+console.log("Website validation passed: 16 Nazarene Articles of Faith, KJV, prayer, testimonies, verified media embeds, Our Daily Bread links, Bible-study resources, SQLite archive, PWA/offline shell, live clock, CMS arrays, and no-giving policy.");
