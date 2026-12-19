@@ -24,6 +24,12 @@ https://atphobia22.github.io/Point-Township-Church/
 - Add church-owned photographs only after image rights and participant/parental consent are confirmed.
 - Add approved sermon recordings, event details, and media links only when the church supplies verified destinations.
 - The site does not collect personal information or process donations.
+- The homepage, Bible reader, and prayer page display Mount Vernon local date and time (America/Chicago).
+- `bible.html` provides a searchable King James Version reader with chapter navigation and copyable verses (requires an internet connection to load chapter text).
+- `prayer.html` provides guided prayer and a local-only request composer. It does not store, transmit, or email prayer requests.
+- The homepage links to the Southwest Indiana District profile, Nazarene belief statements, the user-supplied 2023 Manual resource, and NDI/NMI/NYI resources.
+- Our Daily Bread is linked using its date-based daily article URL; its copyrighted devotional text is not copied onto this site.
+- Facebook timeline and video links remain on the combined church page; a direct public Facebook Live player can be enabled by supplying a specific video URL in the CMS.
 
 ## Accessibility and performance
 
