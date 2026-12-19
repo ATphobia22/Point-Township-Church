@@ -4,16 +4,21 @@ media:
 content:
   - name: events
     label: Events
-    type: file
-    path: content/events.json
-    format: json
+    type: collection
+    path: content/events
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, status, verified_by_church]
+      sort: [date, title]
     fields:
       - name: title
         label: Event title
         type: string
+        required: true
       - name: date
         label: Date
         type: date
+        required: true
       - name: start_time
         label: Start time
         type: string
@@ -23,27 +28,32 @@ content:
       - name: location
         label: Location
         type: string
-      - name: description
-        label: Description
-        type: text
+        required: true
       - name: status
-        label: Publication status
-        type: string
-      - name: source_url
-        label: Source URL
+        label: Status (draft or published)
         type: string
       - name: verified_by_church
         label: Confirmed by church leadership
         type: boolean
+      - name: source_url
+        label: Source URL
+        type: string
+      - name: body
+        label: Event details
+        type: rich-text
   - name: sermons
-    label: Sermon library
-    type: file
-    path: content/sermons.json
-    format: json
+    label: Sermons
+    type: collection
+    path: content/sermons
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, speaker, date, approved]
+      sort: [date, title]
     fields:
       - name: title
         label: Sermon title
         type: string
+        required: true
       - name: speaker
         label: Speaker
         type: string
@@ -51,17 +61,66 @@ content:
         label: Sermon date
         type: date
       - name: scripture
-        label: Scripture
+        label: Scripture reference
         type: string
-      - name: description
-        label: Description
-        type: text
       - name: media_url
         label: Approved audio or video URL
         type: string
       - name: platform
-        label: Media platform
+        label: Platform
         type: string
       - name: approved
         label: Approved for publication
+        type: boolean
+      - name: body
+        label: Description
+        type: rich-text
+  - name: pastor_welcome
+    label: Pastor welcome
+    type: file
+    path: content/pastor-welcome.md
+    fields:
+      - name: title
+        label: Title
+        type: string
+      - name: status
+        label: Editorial status
+        type: string
+      - name: approved
+        label: Approved by pastor
+        type: boolean
+      - name: pastor_name
+        label: Current pastor's name
+        type: string
+      - name: portrait
+        label: Approved portrait path
+        type: image
+      - name: body
+        label: Welcome message
+        type: rich-text
+  - name: site_settings
+    label: Church integrations
+    type: file
+    path: content/site-settings.yml
+    fields:
+      - name: facebook_page_url
+        label: Official Facebook Page URL
+        type: string
+      - name: facebook_live_video_url
+        label: Public Facebook Live video URL
+        type: string
+      - name: online_giving_url
+        label: Approved online giving URL
+        type: string
+      - name: giving_provider
+        label: Giving provider
+        type: string
+      - name: current_pastor_name
+        label: Current pastor
+        type: string
+      - name: current_pastor_title
+        label: Pastor title
+        type: string
+      - name: pastor_welcome_approved
+        label: Pastor welcome approved
         type: boolean
