@@ -1,6 +1,6 @@
 "use strict";
 const CACHE_PREFIX = "point-township-church";
-const SHELL_CACHE = CACHE_PREFIX + "-shell-v2";
+const SHELL_CACHE = CACHE_PREFIX + "-shell-v3";
 const CONTENT_CACHE = CACHE_PREFIX + "-content-v2";
 const BIBLE_CACHE = CACHE_PREFIX + "-bible-v1";
 const CORE_ASSETS = [
