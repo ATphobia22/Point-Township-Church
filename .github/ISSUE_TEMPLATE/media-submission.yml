@@ -1,0 +1,35 @@
+name: Submit sermon or church media
+description: Submit a recording or photograph for authorized review.
+title: "[Media review]: "
+labels: ["content-review", "media"]
+body:
+  - type: dropdown
+    id: media-type
+    attributes:
+      label: Media type
+      options:
+        - Sermon audio
+        - Sermon video
+        - Church photograph
+        - Beyond the Walls photograph
+    validations:
+      required: true
+  - type: input
+    id: media-url
+    attributes:
+      label: Media URL or repository asset path
+    validations:
+      required: true
+  - type: textarea
+    id: permissions
+    attributes:
+      label: Ownership, permissions, and consent
+      description: Confirm church ownership or publication permission. For identifiable people and minors, confirm applicable consent and safeguarding approval.
+    validations:
+      required: true
+  - type: input
+    id: approver
+    attributes:
+      label: Church approver
+    validations:
+      required: true
