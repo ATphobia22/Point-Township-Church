@@ -23,7 +23,7 @@ requireText(index, [
   "KGiJra8WZQjjZwb",
   "https://odb.org/US/"
 ], "Homepage");
-const faithArticles = index.match(/<ol class="faith-articles">([\\s\\S]*?)<\\/ol>/);
+const faithArticles = index.match(/<ol class="faith-articles">([\s\S]*?)<\/ol>/);
 assert.ok(faithArticles, "The homepage must include the expanded Articles of Faith.");
 assert.equal((faithArticles[1].match(/<li><strong>/g) || []).length, 16, "The homepage must summarize all 16 Nazarene Articles of Faith.");
 
