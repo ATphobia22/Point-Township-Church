@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Point Township Church of the Nazarene",
+  "short_name": "Point Township",
+  "description": "Worship, Scripture, prayer, testimonies, and church family resources for Point Township Church of the Nazarene.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f5ef",
+  "theme_color": "#193b30",
+  "lang": "en-US",
+  "categories": ["lifestyle", "social"],
+  "icons": [
+    {
+      "src": "assets/church-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
