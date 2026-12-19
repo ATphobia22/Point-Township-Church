@@ -57,7 +57,19 @@
 <article class="ministry"><div class="symbol">✧</div><h3>A holiness people</h3><p>We believe God calls believers to holiness of heart and life. The Holy Spirit renews us in Christ's likeness and forms a life marked by love, spiritual discipline, compassion, and justice.</p></article>
 <article class="ministry"><div class="symbol">◎</div><h3>A missional people</h3><p>We are sent to share the good news of Jesus, serve others, make disciples, and participate in God's reconciling work in our communities and around the world.</p></article>
 </div>
-<div class="visit-panel" style="margin-top:22px"><h3>How we seek to live this out</h3><p>Our denominational tradition describes the church's mission through corporate worship, evangelism, compassionate ministry, Christian nurture and discipleship, and education for Christian service. In everyday church life this means gathering around Scripture and prayer, growing together in grace, caring for neighbours in practical ways, and sending every believer into the places where God has placed them.</p><p>Entire sanctification is a distinctive Nazarene teaching: a gracious work of the Holy Spirit, subsequent to the new birth, in which believers are wholly devoted to God and empowered for wholehearted love. Christian maturity continues as believers grow in grace and Christlike character.</p><a class="text-link" href="https://nazarene.org/wesleyan-tradition/" target="_blank" rel="noopener">Explore the Wesleyan-Holiness tradition ↗</a></div>
+<div class="visit-panel" style="margin-top:22px"><h3>How we seek to live this out</h3><p>Our denominational tradition describes the church's mission through corporate worship, evangelism, compassionate ministry, Christian nurture and discipleship, and education for Christian service. In everyday church life this means gathering around Scripture and prayer, growing together in grace, caring for neighbours in practical ways, and sending every believer into the places where God has placed them.</p><p>Entire sanctification is a distinctive Nazarene teaching: a gracious work of the Holy Spirit, subsequent to the new birth, in which believers are wholly devoted to God and empowered for wholehearted love. Christian maturity continues as believers grow in grace and Christlike character.</p>
+<p><strong>In summary, the denomination's Articles of Faith affirm:</strong></p>
+<ul>
+<li>One God—Father, Son, and Holy Spirit.</li>
+<li>The divine inspiration and authority of the Old and New Testament Scriptures for Christian faith and life.</li>
+<li>The fallen condition of humanity and the reality of sin.</li>
+<li>The atonement of Jesus Christ for the whole human race.</li>
+<li>Repentance and faith in Jesus Christ as the way to justification, new birth, and salvation from sin's dominion.</li>
+<li>Entire sanctification as God's gracious work in believers through faith in Jesus Christ.</li>
+<li>The Holy Spirit's witness to the new birth and to entire sanctification.</li>
+<li>The return of Christ, the resurrection of the dead, and final judgment.</li>
+</ul>
+<p>These short summaries are offered as an introduction; the official statements and denominational Manual remain the authoritative references.</p><a class="text-link" href="https://nazarene.org/wesleyan-tradition/" target="_blank" rel="noopener">Explore the Wesleyan-Holiness tradition ↗</a></div>
 </div></section>
 <section id="resources" class="ministries"><div class="wrap">
 <div class="section-head"><div class="kicker">Denominational & district resources</div><h2>Learn more about the faith we share.</h2><p>These links connect visitors to Point Township's district directory and official Church of the Nazarene teaching and resource material. The summaries above are introductory, not a substitute for the denomination's full Articles of Faith or Manual.</p></div>
@@ -116,7 +128,13 @@ async function loadChurchContent(){
     if(!data||typeof data!=="object")throw new Error("Invalid CMS JSON");
     const page=httpsUrl(data.facebook_page_url);
     const pageAnchor=document.getElementById("facebook-page-link");
-    if(page&&pageAnchor)pageAnchor.href=page.href;\n    const videosAnchor=document.getElementById("facebook-videos-link");if(page&&videosAnchor){const videosUrl=new URL(page.href);videosUrl.searchParams.set("sk","videos");videosAnchor.href=videosUrl.href;}
+    if(page&&pageAnchor)pageAnchor.href=page.href;
+    const videosAnchor=document.getElementById("facebook-videos-link");
+    if(page&&videosAnchor){
+      const videosUrl=new URL(page.href);
+      videosUrl.searchParams.set("sk","videos");
+      videosAnchor.href=videosUrl.href;
+    }
     if(page){
       const feed=el("iframe");feed.title="Point Township and Beyond the Walls Facebook updates";feed.loading="lazy";
       feed.src="https://www.facebook.com/plugins/page.php?href="+encodeURIComponent(page.href)+"&tabs=timeline&width=500&height=560&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=true";
