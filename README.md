@@ -66,3 +66,27 @@ There is intentionally no online giving section, payment form, or giving checkou
 ## Known approval gates
 
 This repository cannot independently approve a pastoral message, provide church-owned photography, verify participant consent, or validate the availability of a particular Facebook Live broadcast. Those require church leadership or account-owner input.
+
+
+## Media archive, testimonies, SQLite, and offline support
+
+- `media.html` contains the approved public Facebook video/reel archive and sermon player. Fourteen public reels were identified from the exact church Page using its Page-owned feed; all are linked to canonical Facebook permalink URLs. They are labelled as reels, not represented as complete worship livestreams.
+- The public archive uses Meta's Embedded Video Player pattern for public video posts. It does not download Facebook's temporary CDN video URLs or re-host copyrighted recordings.
+- No confirmed full-length past Sunday worship livestream permalink was found through the public feed results. Use the Page's [Videos tab](https://www.facebook.com/profile.php?id=100090267905359&sk=videos) for recordings that remain available, or add an exact public video permalink in CMS once verified.
+- Meta announced on February 19, 2025 that new Facebook Live broadcasts are retained for replay/download/share for 30 days. Older Live recordings may have been removed unless downloaded or transferred before expiration. See [Meta's storage policy](https://about.fb.com/news/2025/02/updating-our-facebook-live-video-storage-policy/).
+- `testimonies.html` reads approved public stories from the filtered `public_testimonies` SQLite view. Its share form is deliberately local-only: it copies a visitor's draft for them to share privately; it does not submit, email, or store their story.
+- `db/schema.sql` defines the SQLite schema. Run `python scripts/build_database.py` to build `data/church.sqlite` from `content/site-content.json`. CI builds the public database on each deployment and checks integrity and approval/consent gates.
+- GitHub Pages is static hosting. The SQLite file is a generated, read-only public catalogue, not a writable application database. Do not put private prayer requests, unapproved testimony drafts, pastoral care notes, or confidential information in `content/site-content.json`; repository content is publicly readable. Only enter testimonies that already have publication consent and church approval.
+- `scripts/prepare-church-media.sh` uses locally installed FFmpeg/ffprobe to transcode church-owned video/audio, create a fast-start MP4 or AAC/M4A and poster, and write technical metadata. Example: `bash scripts/prepare-church-media.sh /path/to/approved-recording.mp4`. It never uploads or publishes media automatically.
+- The installable PWA includes an offline page shell, the church database, and on-demand caching for King James Bible chapters already opened while online. First-time online access is still required for uncached Bible chapters and remote embeds.
+
+## Maintainer's local quality gate
+
+```bash
+python scripts/build_database.py
+python scripts/test_database.py
+node scripts/validate-site.mjs
+bash -n scripts/prepare-church-media.sh
+```
+
+The GitHub Actions workflow runs the database builder, database unit tests, site-content validator, inline JavaScript syntax checks, and Pages deployment on pushes to `main`.
