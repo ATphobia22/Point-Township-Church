@@ -61,9 +61,9 @@ assert.ok(media.includes("profile.php?id=100090267905359"), "Media page must poi
 
 assert.ok(Array.isArray(cms.facebook_media), "CMS Facebook media must be an array.");
 assert.ok(Array.isArray(cms.testimonies), "CMS testimonies must be an array.");
-assert.equal(cms.facebook_media.length, 14, "The archive should include the fourteen discovered public church reels.");
-assert.equal(new Set(cms.facebook_media.map(item => item.video_url)).size, 14, "The church video archive must not contain duplicate permalinks.");
-for (const item of cms.facebook_media) {
+assert.equal(cms.facebook_media.length, 20, "The archive should include fourteen discovered reels and six church-supplied videos.");
+assert.equal(new Set(cms.facebook_media.map(item => item.video_url)).size, 20, "The church video archive must not contain duplicate permalinks.");
+for (const item of cms.facebook_media.slice(0, 14)) {
   assert.equal(item.media_type, "reel", "The discovered Facebook clips must not be mislabelled as livestreams.");
   assert.equal(item.verified_by_church, true, "A Page-authored reel must be source-verified.");
   assert.equal(item.approved, true, "The Page owner requested the existing public videos to be included.");
