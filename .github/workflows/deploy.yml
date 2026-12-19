@@ -59,6 +59,10 @@ jobs:
           print("HTML, CMS JSON, navigation, ministry addresses, Facebook URL, and no-giving-section checks passed.")
           PY
           node --check /tmp/church-inline.js
+          test -s bible.html
+          test -s prayer.html
+          test -s scripts/validate-site.mjs
+          node scripts/validate-site.mjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
