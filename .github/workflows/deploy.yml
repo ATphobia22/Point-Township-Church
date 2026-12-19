@@ -54,8 +54,8 @@ jobs:
           if not isinstance(data.get("gallery"), list):
               raise SystemExit("CMS gallery must be a JSON array.")
 
-          scripts = re.findall(r"<script(?:\\s[^>]*)?>([\\s\\S]*?)</script>", html, flags=re.I)
-          Path("/tmp/church-inline.js").write_text("\\n".join(scripts), encoding="utf-8")
+          scripts = re.findall(r"<script(?:\s[^>]*)?>([\s\S]*?)</script>", html, flags=re.I)
+          Path("/tmp/church-inline.js").write_text("\n".join(scripts), encoding="utf-8")
           print("HTML, CMS JSON, navigation, ministry addresses, Facebook URL, and no-giving-section checks passed.")
           PY
           node --check /tmp/church-inline.js
