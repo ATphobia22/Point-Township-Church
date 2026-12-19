@@ -1,0 +1,67 @@
+media:
+  input: assets/church-gallery
+  output: /assets/church-gallery
+content:
+  - name: events
+    label: Events
+    type: file
+    path: content/events.json
+    format: json
+    fields:
+      - name: title
+        label: Event title
+        type: string
+      - name: date
+        label: Date
+        type: date
+      - name: start_time
+        label: Start time
+        type: string
+      - name: end_time
+        label: End time
+        type: string
+      - name: location
+        label: Location
+        type: string
+      - name: description
+        label: Description
+        type: text
+      - name: status
+        label: Publication status
+        type: string
+      - name: source_url
+        label: Source URL
+        type: string
+      - name: verified_by_church
+        label: Confirmed by church leadership
+        type: boolean
+  - name: sermons
+    label: Sermon library
+    type: file
+    path: content/sermons.json
+    format: json
+    fields:
+      - name: title
+        label: Sermon title
+        type: string
+      - name: speaker
+        label: Speaker
+        type: string
+      - name: date
+        label: Sermon date
+        type: date
+      - name: scripture
+        label: Scripture
+        type: string
+      - name: description
+        label: Description
+        type: text
+      - name: media_url
+        label: Approved audio or video URL
+        type: string
+      - name: platform
+        label: Media platform
+        type: string
+      - name: approved
+        label: Approved for publication
+        type: boolean
