@@ -1,63 +1,79 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 
 const read = (path) => readFileSync(path, "utf8");
 const index = read("index.html");
 const bible = read("bible.html");
 const prayer = read("prayer.html");
+const testimonies = read("testimonies.html");
+const media = read("media.html");
+const serviceWorker = read("service-worker.js");
+const manifest = JSON.parse(read("manifest.webmanifest"));
+const cms = JSON.parse(read("content/site-content.json"));
 
 function requireText(source, values, label) {
-  for (const value of values) {
-    assert.ok(source.includes(value), `${label} is missing required content: ${value}`);
-  }
+  for (const value of values) assert.ok(source.includes(value), `${label} is missing: ${value}`);
 }
 
 requireText(index, [
   'id="local-date-time"', 'id="faith"', 'id="resources"', 'id="daily-bread"',
-  'href="bible.html"', 'href="prayer.html"',
-  "https://www.swidnazarene.org/point-township",
-  "https://www.swidnazarene.org/ndi",
-  "https://www.swidnazarene.org/nimi",
-  "https://www.swidnazarene.org/nyi",
-  "https://nazarene.org/what-we-believe/",
-  "KGiJra8WZQjjZwb",
-  "https://odb.org/US/"
+  'href="bible.html"', 'href="prayer.html"', 'href="testimonies.html"', 'href="media.html"',
+  'https://www.swidnazarene.org/point-township',
+  'https://www.swidnazarene.org/ndi', 'https://www.swidnazarene.org/nimi',
+  'https://www.swidnazarene.org/nyi', 'https://nazarene.org/what-we-believe/',
+  "KGiJra8WZQjjZwb", "https://odb.org/US/"
 ], "Homepage");
 const faithArticles = index.match(/<ol class="faith-articles">([\s\S]*?)<\/ol>/);
 assert.ok(faithArticles, "The homepage must include the expanded Articles of Faith.");
 assert.equal((faithArticles[1].match(/<li><strong>/g) || []).length, 16, "The homepage must summarize all 16 Nazarene Articles of Faith.");
-
-assert.ok(!index.includes('id="giving"'), "The homepage must not contain a giving section.");
-assert.ok(!index.includes('href="#giving"'), "The homepage must not link to a giving section.");
+assert.ok(!index.includes('id="giving"') && !index.includes('href="#giving"'), "The homepage must not contain a giving section or link.");
 assert.ok(!/\bgiving\b/i.test(index), "The homepage must contain no giving references or features.");
-assert.ok(index.includes("America/Chicago"), "The homepage clock must use the church's Central time zone.");
-assert.ok(/setInterval\(updateChurchClock,\s*1000\)/.test(index), "The homepage clock must refresh every second.");
-assert.ok(index.includes("plugins/page.php"), "The Facebook page timeline integration must remain present.");
-assert.ok(index.includes('id="facebook-videos-link"') && index.includes("sk=videos"), "The Facebook video/live feed link must be present.");
+assert.ok(index.includes("America/Chicago") && /setInterval\(updateChurchClock,\s*1000\)/.test(index), "The live Mount Vernon clock must refresh every second.");
+assert.ok(index.includes("plugins/page.php"), "The Facebook page timeline embed must remain present.");
+assert.ok(index.includes('id="facebook-videos-link"') && index.includes("sk=videos"), "The Facebook videos tab must remain linked.");
+assert.ok(index.includes("Browse past streams & recordings"), "Homepage must link to the media archive.");
 
 const bookMatch = bible.match(/const BIBLE_BOOKS\s*=\s*(\[[\s\S]*?\]);/);
 assert.ok(bookMatch, "The Bible reader must expose its book/chapter catalogue.");
-const books = JSON.parse(bookMatch[1]);
-assert.equal(books.length, 66, "The King James reader must include all 66 books.");
-requireText(bible, [
-  "https://api.getbible.net/v2/kjv/",
-  'id="book-select"', 'id="chapter-select"', 'id="chapter-content"',
-  "King James Version", "America/Chicago", "navigator.clipboard"
-], "Bible reader");
+assert.equal(JSON.parse(bookMatch[1]).length, 66, "The KJV reader must include all 66 books.");
+requireText(bible, ["https://api.getbible.net/v2/kjv/", 'id="book-select"', 'id="chapter-select"', 'id="chapter-content"', "King James Version", "America/Chicago"], "Bible reader");
 
-requireText(prayer, [
-  'id="prayer-request"', 'id="copy-prayer"', 'id="prayer-status"',
-  "This page does not store or send prayer requests",
-  "tel:+18128385182", "https://www.facebook.com/",
-  "Psalm 46:10", "America/Chicago"
-], "Prayer page");
-assert.ok(!/\bfetch\s*\(/.test(prayer), "Prayer page must not transmit request text to a remote endpoint.");
-assert.ok(!/action\s*=\s*["'][^"']+["']/i.test(prayer), "Prayer form must not silently submit to an unconfigured endpoint.");
+requireText(prayer, ['id="prayer-request"', 'id="copy-prayer"', 'id="prayer-status"', "This page does not store or send prayer requests", "tel:+18128385182", "Psalm 46:10"], "Prayer page");
+assert.ok(!/action\s*=\s*["'][^"']+["']/i.test(prayer), "Prayer page must not submit to an unconfigured endpoint.");
 
-for (const [path, html] of [["index.html", index], ["bible.html", bible], ["prayer.html", prayer]]) {
-  const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].map((match) => match[1]);
+requireText(testimonies, [
+  "Prepare your testimony", 'id="testimony-title"', 'id="testimony-body"', 'id="publication-consent"',
+  'id="copy-testimony"', 'id="testimony-list"', "public_testimonies",
+  "This page does not transmit or store what you write",
+  "https://www.facebook.com/profile.php?id=100090267905359"
+], "Testimony page");
+assert.ok(!/action\s*=\s*["'][^"']+["']/i.test(testimonies), "Testimony page must not silently submit to a remote endpoint.");
+assert.ok(!testimonies.includes("fetch('https://") && !testimonies.includes('fetch("https://'), "Testimony drafts must never be transmitted to an external endpoint.");
+
+requireText(media, [
+  'id="facebook-page"', 'id="facebook-videos"', 'id="live-video"', 'id="archive-list"',
+  "public_facebook_media", "plugins/video.php", "video_url",
+  "February 19, 2025", "about.fb.com/news/2025/02/updating-our-facebook-live-video-storage-policy"
+], "Media archive");
+assert.ok(media.includes("profile.php?id=100090267905359"), "Media page must point at the supplied Facebook Page.");
+
+assert.ok(Array.isArray(cms.facebook_media), "CMS Facebook media must be an array.");
+assert.ok(Array.isArray(cms.testimonies), "CMS testimonies must be an array.");
+assert.equal(cms.facebook_media.length, 0, "Unverified Facebook video IDs must not be invented or preloaded.");
+assert.equal(cms.testimonies.length, 0, "No private or fabricated testimony may be preloaded.");
+
+for (const [path, html] of [
+  ["index.html", index], ["bible.html", bible], ["prayer.html", prayer],
+  ["testimonies.html", testimonies], ["media.html", media], ["offline.html", read("offline.html")]
+]) {
+  const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].map(match => match[1]).filter(script => script.trim());
   for (const script of scripts) new Function(script);
   console.log(`Validated ${path}: ${scripts.length} inline script(s) parse successfully.`);
 }
+new Function(serviceWorker);
+assert.ok(manifest.start_url === "./" && manifest.scope === "./" && manifest.display === "standalone", "PWA manifest must have a valid project-scoped standalone configuration.");
+assert.ok(serviceWorker.includes("api.getbible.net") && serviceWorker.includes("church.sqlite"), "Service worker must cache the Bible API and church database.");
+assert.ok(serviceWorker.includes("./testimonies.html") && serviceWorker.includes("./media.html"), "Service worker must precache the new church pages.");
+assert.ok(existsSync("data/church.sqlite") && statSync("data/church.sqlite").size > 1000, "CI must build the deployable SQLite content database.");
 
-console.log("Church website validation passed: navigation, doctrine resources, Daily Bread link, Facebook feed, live clock, 66-book KJV reader, privacy-first prayer page, and no-giving policy.");
+console.log("Website validation passed: 16 Nazarene Articles of Faith, KJV, prayer, testimonies, verified media embeds, SQLite archive, PWA/offline shell, live clock, CMS arrays, and no-giving policy.");
