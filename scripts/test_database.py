@@ -51,9 +51,9 @@ class ChurchDatabaseTests(unittest.TestCase):
                     {"title": "Page Link Is Not A Video", "video_url": "https://www.facebook.com/profile.php?id=100090267905359", "media_type": "video", "approved": True, "verified_by_church": True},
                 ],
                 "testimonies": [
-                    {"title": "Grace in a hard season", "body": "A public approved testimony.", "display_name": "Church family", "status": "published", "approved": True, "consent_publication": True},
+                    {"title": "Grace in a hard season", "body": "A public approved testimony.", "display_name": "Church family", "approved": True, "consent_publication": True},
                     {"title": "Private draft", "body": "Must never enter the public database.", "status": "draft", "approved": False, "consent_publication": False},
-                    {"title": "No publication consent", "body": "Must remain private.", "status": "published", "approved": True, "consent_publication": False},
+                    {"title": "No publication consent", "body": "Must remain private.", "approved": True, "consent_publication": False},
                 ],
             }
             source.write_text(json.dumps(fixture), encoding="utf-8")
