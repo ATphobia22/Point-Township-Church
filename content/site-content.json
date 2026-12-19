@@ -179,6 +179,78 @@
       "verified_by_church": true,
       "approved": true,
       "sort_order": 14
+    },
+    {
+      "id": "church-supplied-video-1",
+      "title": "Church-supplied Facebook video — details pending verification",
+      "description": "Supplied by the church for the Watch & Listen archive. The individual video title, publication date, and recording type have not yet been verified.",
+      "published_at": "",
+      "video_url": "https://www.facebook.com/bryan.thompson.5055/videos/2964711770567801/?idorvanity=502729457299309",
+      "media_type": "video",
+      "metadata_verified": false,
+      "verified_by_church": true,
+      "approved": true,
+      "sort_order": 15
+    },
+    {
+      "id": "church-supplied-video-2",
+      "title": "Church-supplied Facebook video — details pending verification",
+      "description": "Supplied by the church for the Watch & Listen archive. The individual video title, publication date, and recording type have not yet been verified.",
+      "published_at": "",
+      "video_url": "https://www.facebook.com/share/v/1eN71qU6sN/",
+      "media_type": "video",
+      "metadata_verified": false,
+      "verified_by_church": true,
+      "approved": true,
+      "sort_order": 16
+    },
+    {
+      "id": "church-supplied-video-3",
+      "title": "Church-supplied Facebook video — details pending verification",
+      "description": "Supplied by the church for the Watch & Listen archive. The individual video title, publication date, and recording type have not yet been verified.",
+      "published_at": "",
+      "video_url": "https://www.facebook.com/bryan.thompson.5055/videos/1518494836919526/?idorvanity=502729457299309",
+      "media_type": "video",
+      "metadata_verified": false,
+      "verified_by_church": true,
+      "approved": true,
+      "sort_order": 17
+    },
+    {
+      "id": "church-supplied-video-4",
+      "title": "Church-supplied Facebook video — details pending verification",
+      "description": "Supplied by the church for the Watch & Listen archive. The individual video title, publication date, and recording type have not yet been verified.",
+      "published_at": "",
+      "video_url": "https://www.facebook.com/bryan.thompson.5055/videos/1117292824639281/?idorvanity=502729457299309",
+      "media_type": "video",
+      "metadata_verified": false,
+      "verified_by_church": true,
+      "approved": true,
+      "sort_order": 18
+    },
+    {
+      "id": "church-supplied-video-5",
+      "title": "Church-supplied Facebook video — details pending verification",
+      "description": "Supplied by the church for the Watch & Listen archive. The individual video title, publication date, and recording type have not yet been verified.",
+      "published_at": "",
+      "video_url": "https://www.facebook.com/100090267905359/videos/1112439305132149/?idorvanity=502729457299309",
+      "media_type": "video",
+      "metadata_verified": false,
+      "verified_by_church": true,
+      "approved": true,
+      "sort_order": 19
+    },
+    {
+      "id": "church-supplied-video-6",
+      "title": "Church-supplied Facebook video — details pending verification",
+      "description": "Supplied by the church for the Watch & Listen archive. The individual video title, publication date, and recording type have not yet been verified.",
+      "published_at": "",
+      "video_url": "https://www.facebook.com/100090267905359/videos/1816366176109335/?idorvanity=502729457299309",
+      "media_type": "video",
+      "metadata_verified": false,
+      "verified_by_church": true,
+      "approved": true,
+      "sort_order": 20
     }
   ],
   "testimonies": []

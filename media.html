@@ -78,7 +78,7 @@ function createCard(record){
   }
   card.append(frame,el("h2","",record.title||"Church video"));
   if(record.description)card.append(el("p","",record.description));
-  const meta=[record.media_type==="live_replay"?"Facebook Live replay":record.media_type==="reel"?"Facebook Reel":"Facebook video",record.published_at].filter(Boolean).join(" · ");
+  const meta=[record.media_type==="live_replay"?"Facebook Live replay":record.media_type==="reel"?"Facebook Reel":"Facebook video",record.published_at,record.metadata_verified===0||record.metadata_verified===false?"Title and date pending verification":""].filter(Boolean).join(" · ");
   card.append(el("div","video-meta",meta));
   if(source){const link=el("a","button secondary","Open original video ↗");link.href=source.href;link.target="_blank";link.rel="noopener noreferrer";card.append(link);}
   return card;
@@ -130,7 +130,7 @@ async function loadMedia(){
     const database=new SQL.Database(new Uint8Array(await response.arrayBuffer()));
     const setting=dbRows(database,"SELECT key,value FROM site_settings");
     liveUrl=setting.find(row=>row.key==="facebook_live_video_url")?.value||"";
-    records=dbRows(database,"SELECT media_id,title,description,published_at,video_url,media_type FROM public_facebook_media ORDER BY sort_order ASC,published_at DESC");
+    records=dbRows(database,"SELECT media_id,title,description,published_at,video_url,media_type,metadata_verified FROM public_facebook_media ORDER BY sort_order ASC,published_at DESC");
     sermons=dbRows(database,"SELECT sermon_id,title,speaker,sermon_date,scripture,media_url,description FROM sermons ORDER BY sermon_date DESC");
     database.close();
     document.getElementById("archive-status").textContent=records.length+" verified public video "+(records.length===1?"record":"records")+" in the SQLite archive.";

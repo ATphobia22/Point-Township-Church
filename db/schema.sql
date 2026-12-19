@@ -41,6 +41,7 @@ CREATE TABLE facebook_media (
   published_at TEXT NOT NULL DEFAULT '',
   video_url TEXT NOT NULL UNIQUE,
   media_type TEXT NOT NULL CHECK (media_type IN ('live_replay','video','reel')),
+  metadata_verified INTEGER NOT NULL DEFAULT 1 CHECK (metadata_verified IN (0,1)),
   verified_by_church INTEGER NOT NULL CHECK (verified_by_church = 1),
   approved INTEGER NOT NULL CHECK (approved = 1),
   sort_order INTEGER NOT NULL DEFAULT 0
@@ -73,7 +74,7 @@ WHERE approved = 1 AND consent_publication = 1
 ORDER BY sort_order ASC, published_at DESC;
 
 CREATE VIEW public_facebook_media AS
-SELECT media_id, title, description, published_at, video_url, media_type
+SELECT media_id, title, description, published_at, video_url, media_type, metadata_verified
 FROM facebook_media
 WHERE approved = 1 AND verified_by_church = 1
 ORDER BY sort_order ASC, published_at DESC;

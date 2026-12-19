@@ -47,6 +47,7 @@ class ChurchDatabaseTests(unittest.TestCase):
                 ],
                 "facebook_media": [
                     {"title": "Approved Live Replay", "video_url": "https://www.facebook.com/pointtownship/videos/123456789/", "media_type": "live_replay", "approved": True, "verified_by_church": True},
+                    {"title": "Pending church-supplied video", "video_url": "https://www.facebook.com/bryan.thompson.5055/videos/2964711770567801/?idorvanity=502729457299309", "media_type": "video", "metadata_verified": False, "approved": True, "verified_by_church": True},
                     {"title": "Unverified Live Replay", "video_url": "https://www.facebook.com/pointtownship/videos/123456790/", "media_type": "live_replay", "approved": True, "verified_by_church": False},
                     {"title": "Page Link Is Not A Video", "video_url": "https://www.facebook.com/profile.php?id=100090267905359", "media_type": "video", "approved": True, "verified_by_church": True},
                 ],
@@ -63,7 +64,8 @@ class ChurchDatabaseTests(unittest.TestCase):
                 self.assertEqual(connection.execute("SELECT COUNT(*) FROM events").fetchone()[0], 1)
                 self.assertEqual(connection.execute("SELECT COUNT(*) FROM sermons").fetchone()[0], 1)
                 self.assertEqual(connection.execute("SELECT media_url FROM sermons").fetchone()[0], "assets/sermon-media/sunday.mp4")
-                self.assertEqual(connection.execute("SELECT COUNT(*) FROM public_facebook_media").fetchone()[0], 1)
+                self.assertEqual(connection.execute("SELECT COUNT(*) FROM public_facebook_media").fetchone()[0], 2)
+                self.assertEqual(connection.execute("SELECT metadata_verified FROM public_facebook_media WHERE title='Pending church-supplied video'").fetchone()[0], 0)
                 self.assertEqual(connection.execute("SELECT COUNT(*) FROM public_testimonies").fetchone()[0], 1)
                 self.assertEqual(connection.execute("SELECT title FROM public_testimonies").fetchone()[0], "Grace in a hard season")
                 self.assertEqual(connection.execute("SELECT value FROM site_settings WHERE key='facebook_page_url'").fetchone()[0], fixture["facebook_page_url"])
