@@ -5,7 +5,7 @@ Nazarene** in Mount Vernon, Indiana — built for every generation of the church
 family: seniors, parents, teens, children with their families, neighbors, and
 first-time visitors.
 
-**Live site:** https://atphobia22.github.io/Point-Township-Church/
+**Live site:** https://point-township-church.atphobia22.workers.dev/
 **Repository:** https://github.com/ATphobia22/Point-Township-Church
 **Church:** 12611 Bonebank Road, Mount Vernon, IN 47620 · (812) 838-5182
 **Beyond the Walls ministry:** 424 Vine Street, Mount Vernon, IN 47620

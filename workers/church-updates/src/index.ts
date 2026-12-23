@@ -1,27 +1,40 @@
 // Point Township Church — updates Worker.
 // Read endpoints serve the site's public content with expired events removed.
-// The admin endpoint commits approved content changes to GitHub, which
-// redeploys the GitHub Pages site. Secrets (ADMIN_TOKEN, GITHUB_TOKEN) are
-// set with `wrangler secret put`; without them the admin endpoint is off.
+// Content is read from the private GitHub repo via the GitHub API using the
+// GITHUB_TOKEN secret, then filtered with the same public-approval rules as
+// scripts/build_database.py's public_content() (the repo is private, so the
+// old GitHub Pages public JSON no longer exists). The admin endpoint commits
+// approved content changes back to GitHub. Secrets (ADMIN_TOKEN,
+// GITHUB_TOKEN) are Worker secrets; without them the admin endpoint is off.
 import { env } from "cloudflare:workers";
 
-const PUBLIC_JSON =
-  "https://atphobia22.github.io/Point-Township-Church/content/site-content.public.json";
 const REPO = "ATphobia22/Point-Township-Church";
 const CONTENT_PATH = "content/site-content.json";
-const ALLOWED_ORIGIN = "https://atphobia22.github.io";
+const ALLOWED_ORIGINS = new Set([
+  "https://point-township-church.atphobia22.workers.dev",
+  "https://atphobia22.github.io",
+]);
 
 type Json = Record<string, unknown>;
 
-function cors(): Record<string, string> {
+function cors(request?: Request): Record<string, string> {
+  const origin = request?.headers.get("Origin") ?? "";
   return {
-    "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
+    "Access-Control-Allow-Origin": ALLOWED_ORIGINS.has(origin)
+      ? origin
+      : "https://point-township-church.atphobia22.workers.dev",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Authorization, Content-Type",
+    Vary: "Origin",
   };
 }
 
-function json(body: unknown, status = 200, cacheSeconds = 0): Response {
+function json(
+  body: unknown,
+  status = 200,
+  cacheSeconds = 0,
+  request?: Request,
+): Response {
   return new Response(JSON.stringify(body, null, 2), {
     status,
     headers: {
@@ -29,7 +42,7 @@ function json(body: unknown, status = 200, cacheSeconds = 0): Response {
       ...(cacheSeconds
         ? { "Cache-Control": `public, max-age=${cacheSeconds}` }
         : { "Cache-Control": "no-store" }),
-      ...cors(),
+      ...cors(request),
     },
   });
 }
@@ -42,12 +55,136 @@ export function upcomingEvents(content: Json, today: string): unknown[] {
   });
 }
 
+// --- Public-approval filtering, ported 1:1 from public_content() and its
+// helpers in scripts/build_database.py. Only church-approved,
+// publication-consented records are served; testimonies never are.
+const ALLOWED_FACEBOOK_HOSTS = new Set([
+  "facebook.com",
+  "www.facebook.com",
+  "m.facebook.com",
+  "fb.watch",
+]);
+
+function text(value: unknown): string {
+  return typeof value === "string" ? value.trim() : "";
+}
+
+function truth(value: unknown): boolean {
+  return value === true;
+}
+
+function listValue(data: Json, key: string): Json[] {
+  const value = data[key] ?? [];
+  if (!Array.isArray(value))
+    throw new Error(`content.site-content.json: ${key} must be an array.`);
+  if (value.some((item) => typeof item !== "object" || item === null || Array.isArray(item)))
+    throw new Error(`content.site-content.json: every ${key} entry must be an object.`);
+  return value as Json[];
+}
+
+function safeHttpsUrl(value: unknown): string {
+  const candidate = text(value);
+  if (!candidate) return "";
+  let parsed: URL;
+  try {
+    parsed = new URL(candidate);
+  } catch {
+    return "";
+  }
+  if (parsed.protocol !== "https:" || !parsed.hostname || parsed.username || parsed.password)
+    return "";
+  return candidate;
+}
+
+function safeSermonMediaUrl(value: unknown): string {
+  const candidate = text(value);
+  if (!candidate) return "";
+  let parsed: URL | null = null;
+  try {
+    parsed = new URL(candidate);
+  } catch {
+    parsed = null;
+  }
+  if (parsed && parsed.protocol === "https:" && parsed.hostname && !parsed.username && !parsed.password)
+    return candidate;
+  // Repository-local sermon media path (no scheme/host/query/fragment).
+  if (
+    !/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(candidate) &&
+    !candidate.startsWith("//") &&
+    !candidate.includes("?") &&
+    !candidate.includes("#") &&
+    candidate.startsWith("assets/sermon-media/") &&
+    !candidate.split("/").includes("..") &&
+    /\.(mp4|webm|mp3|m4a|ogg|wav)$/i.test(candidate)
+  )
+    return candidate;
+  return "";
+}
+
+function isFacebookVideoUrl(value: unknown): boolean {
+  const candidate = safeHttpsUrl(value);
+  if (!candidate) return false;
+  const parsed = new URL(candidate);
+  const host = parsed.hostname.toLowerCase();
+  if (!ALLOWED_FACEBOOK_HOSTS.has(host)) return false;
+  const path = parsed.pathname.toLowerCase();
+  if (host === "fb.watch") return path.replace(/^\/+|\/+$/g, "").length > 3;
+  return (
+    path.includes("/videos/") ||
+    path.startsWith("/watch") ||
+    path === "/video.php" ||
+    path.startsWith("/reel/") ||
+    path.startsWith("/share/v/") ||
+    path.startsWith("/share/r/")
+  );
+}
+
+export function filterPublicContent(data: Json): Json {
+  const pastor = (
+    typeof data.pastor_welcome === "object" && data.pastor_welcome !== null
+      ? data.pastor_welcome
+      : {}
+  ) as Json;
+  const pastorOk = truth(data.pastor_welcome_approved) && truth(pastor.approved);
+  return {
+    facebook_page_url: safeHttpsUrl(data.facebook_page_url),
+    facebook_live_video_url: isFacebookVideoUrl(data.facebook_live_video_url)
+      ? safeHttpsUrl(data.facebook_live_video_url)
+      : "",
+    current_pastor_name: text(data.current_pastor_name),
+    current_pastor_title: text(data.current_pastor_title),
+    pastor_welcome_approved: pastorOk,
+    pastor_welcome: {
+      title: pastorOk ? text(pastor.title) : "",
+      body: pastorOk ? text(pastor.body) : "",
+      portrait: pastorOk ? text(pastor.portrait) : "",
+      approved: pastorOk,
+    },
+    events: listValue(data, "events").filter(
+      (e) => e.status === "published" && truth(e.verified_by_church),
+    ),
+    sermons: listValue(data, "sermons").filter(
+      (s) => truth(s.approved) && safeSermonMediaUrl(s.media_url),
+    ),
+    gallery: listValue(data, "gallery").filter((g) => truth(g.approved)),
+    facebook_media: listValue(data, "facebook_media").filter(
+      (m) => truth(m.approved) && truth(m.verified_by_church) && isFacebookVideoUrl(m.video_url),
+    ),
+    testimonies: [],
+  };
+}
+
 async function publicContent(): Promise<Json> {
-  const res = await fetch(PUBLIC_JSON, {
-    headers: { "User-Agent": "point-township-church-updates" },
-  });
-  if (!res.ok) throw new Error(`public content fetch failed: ${res.status}`);
-  return (await res.json()) as Json;
+  if (!env.GITHUB_TOKEN) throw new Error("GITHUB_TOKEN secret not configured");
+  const res = await github(`/repos/${REPO}/contents/${CONTENT_PATH}`);
+  if (!res.ok) throw new Error(`GitHub content fetch failed: ${res.status}`);
+  const file = (await res.json()) as { content: string };
+  const raw = JSON.parse(
+    new TextDecoder().decode(
+      Uint8Array.from(atob(file.content.replace(/\n/g, "")), (c) => c.charCodeAt(0)),
+    ),
+  ) as Json;
+  return filterPublicContent(raw);
 }
 
 function todayChicago(): string {
@@ -57,8 +194,8 @@ function todayChicago(): string {
 }
 
 // Fields an admin update may change. Approval/consent switches inside the
-// items are preserved as sent; the site's build still filters unpublished
-// items out of the public JSON, so nothing unapproved can go live here.
+// items are preserved as sent; read endpoints still filter unpublished
+// items out (filterPublicContent), so nothing unapproved can go live here.
 const UPDATABLE = new Set([
   "facebook_page_url",
   "facebook_live_video_url",
@@ -150,7 +287,7 @@ async function adminUpdate(request: Request): Promise<Response> {
     ok: true,
     updated: Object.keys(patch),
     commit: result.commit?.sha ?? null,
-    note: "GitHub Pages redeploys automatically; unapproved items stay unpublished.",
+    note: "Content committed to the repo; read endpoints serve it filtered, unapproved items stay unpublished.",
   });
 }
 
@@ -158,7 +295,7 @@ export default {
   async fetch(request: Request): Promise<Response> {
     const url = new URL(request.url);
     if (request.method === "OPTIONS")
-      return new Response(null, { status: 204, headers: cors() });
+      return new Response(null, { status: 204, headers: cors(request) });
 
     try {
       switch (url.pathname) {
@@ -169,15 +306,15 @@ export default {
             service: "point-township-church-updates",
             endpoints: ["/api/content", "/api/events", "/api/live", "/api/sermons", "POST /api/admin/update"],
             adminConfigured: Boolean(env.ADMIN_TOKEN && env.GITHUB_TOKEN),
-          });
+          }, 200, 0, request);
         case "/api/content": {
           const content = await publicContent();
           content.events = upcomingEvents(content, todayChicago());
-          return json(content, 200, 300);
+          return json(content, 200, 300, request);
         }
         case "/api/events": {
           const content = await publicContent();
-          return json({ events: upcomingEvents(content, todayChicago()) }, 200, 300);
+          return json({ events: upcomingEvents(content, todayChicago()) }, 200, 300, request);
         }
         case "/api/live": {
           const content = await publicContent();
@@ -188,21 +325,22 @@ export default {
             },
             200,
             300,
+            request,
           );
         }
         case "/api/sermons": {
           const content = await publicContent();
-          return json({ sermons: content.sermons ?? [] }, 200, 300);
+          return json({ sermons: content.sermons ?? [] }, 200, 300, request);
         }
         case "/api/admin/update":
           if (request.method !== "POST")
-            return json({ ok: false, error: "POST only" }, 405);
+            return json({ ok: false, error: "POST only" }, 405, 0, request);
           return adminUpdate(request);
         default:
-          return json({ ok: false, error: "not found" }, 404);
+          return json({ ok: false, error: "not found" }, 404, 0, request);
       }
     } catch (err) {
-      return json({ ok: false, error: String(err) }, 502);
+      return json({ ok: false, error: String(err) }, 502, 0, request);
     }
   },
 
