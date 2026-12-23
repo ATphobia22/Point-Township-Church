@@ -34,5 +34,13 @@ npm install
 npm test
 cf deploy
 ```
-A daily cron (13:00 UTC) checks that public content is reachable and logs
-the upcoming-event count; it never edits content on its own.
+## Automation (daily cron, 13:00 UTC — three jobs only)
+1. Fetch the newest Facebook Live URL and set it as the site's Live link.
+   With a `FACEBOOK_PAGE_TOKEN` secret it queries the Graph API; without one
+   it tries the public videos pages and otherwise promotes the newest
+   approved live replay already in the content.
+2. Remove live-replay URLs more than 90 days old (and clear the Live link
+   if nothing within 90 days remains). Reels are not live URLs and stay.
+3. Remove each event the day after its date.
+Changes commit to `content/site-content.json`; Pages redeploys. Nothing
+else is edited automatically.
