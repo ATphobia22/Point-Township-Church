@@ -1,6 +1,6 @@
 "use strict";
 const CACHE_PREFIX = "point-township-church";
-const SHELL_CACHE = CACHE_PREFIX + "-shell-v4";
+const SHELL_CACHE = CACHE_PREFIX + "-shell-v5";
 const CONTENT_CACHE = CACHE_PREFIX + "-content-v3";
 const BIBLE_CACHE = CACHE_PREFIX + "-bible-v1";
 const CORE_ASSETS = [
@@ -12,6 +12,8 @@ const CORE_ASSETS = [
   "./media.html",
   "./resources.html",
   "./quizzing.html",
+  "./history.html",
+  "./assets/church-gallery/youre-welcome-here.jpg",
   "./assets/quizzing-core.js",
   "./assets/quizzing-questions.js",
   "./offline.html",
