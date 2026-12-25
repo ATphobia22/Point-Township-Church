@@ -10,19 +10,7 @@
     "portrait": "assets/church-gallery/pastor-bryan-and-ashley-thompson.jpg",
     "approved": true
   },
-  "events": [
-    {
-      "title": "Christmas Eve Service",
-      "date": "2026-12-24",
-      "start_time": "6:00 p.m.",
-      "end_time": "7:30 p.m.",
-      "location": "Beyond the Walls Ministry, 424 Vine Street, Mount Vernon, IN 47620",
-      "description": "A Christmas Eve gathering for the Point Township and Beyond the Walls church family.",
-      "status": "published",
-      "verified_by_church": true,
-      "source_url": "https://happeningnext.com/event/christmas-eve-service-eid3a0ebitqq6"
-    }
-  ],
+  "events": [],
   "sermons": [
     {
       "id": "sermon-2026-12-15",
