@@ -97,3 +97,14 @@ The Point Township Church repository is the canonical source for the public chur
 **Remaining external release gates:** receive written SWID confirmation; complete independent review of every question against the confirmed edition; resolve the Nov 14 and Mar 13 source conflicts; confirm local time-zone interpretation, eligibility, registration, fees and any local rule modifications. These cannot be truthfully completed by editing repository text alone.
 
 **Repository-wide follow-ups still visible in the existing audit:** real-device/browser verification for Facebook embeds and PWA install behavior; confirm/remove the stale standalone HTML and ZIP artifacts from the repository; supply approved church-owned gallery images and testimony content with consent; add PNG app icons and a vendored offline database library. See the existing findings above for evidence and scope.
+
+## 2026-12-25 follow-up — deploy break and recovered sanctuary photo
+
+| # | Severity | Finding | Evidence | Disposition |
+|---|---|---|---|---|
+| 15 | High | Every push since 2026-12-24 failed validation, so new content never passed the publish gate | Actions runs 51574572439 and 51789029680: `index.html references missing local file: assets/church-gallery/youre-welcome-here.jpg` | The sanctuary photo was already on the live Cloudflare site (commit message had noted the binary never reached git). Recovered that exact JPEG into `assets/church-gallery/youre-welcome-here.jpg` |
+| 16 | Medium | Look Back (`history.html`) was not copied into the GitHub Pages `_site` bundle and was missing from inner-page navigation and the validator | `.github/workflows/deploy.yml` stage list; navs on bible/prayer/media/testimonies/resources/quizzing | Page is now staged, precache-checked, and linked as Look Back from every inner page |
+| 17 | Medium | After the repository was made private, `actions/configure-pages` failed with "Get Pages site failed" and turned the whole workflow red even when tests passed | Actions run 51416353066 | Pages setup tries enablement, but a Pages outage no longer fails validation. The public site remains the Cloudflare deployment |
+| 18 | Low | A 3.7 MB scraped HTML duplicate and a 2.7 MB pages zip were still in the repository root | Prior audit items 3 and the 2026-12-19 follow-up | Removed from the tree. They were never part of the staged site |
+
+The welcome photo alt text matches the recovered image: beige gable, black cross, steeple, blue sky. No new church facts were invented.

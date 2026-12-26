@@ -234,9 +234,14 @@ Key documents:
   confirmation of edition, rules, and eligibility is still awaited, and
   quiz questions await a second-reviewer pass before any
   competition-aligned claim.
-- Church-owned photography is still needed for the homepage (placeholder
-  shown until approved images arrive); PNG app icons and vendored offline
-  database library are known follow-ups (see audit doc).
+- The sanctuary welcome photo and the Bonebank Road exterior are published
+  from church photos already on the live site. Gallery and testimony
+  sections stay empty until additional consented photos and stories are
+  supplied. PNG app icons and a vendored offline database library remain
+  follow-ups (see the audit doc).
+- GitHub Pages cannot publish this private repository on the current plan.
+  Pushes are still validated in Actions. The public site is the Cloudflare
+  deployment at the live URL above.
 - Worship times, ministry schedules, and off-site gatherings should be
   reconfirmed with church leadership before being changed or announced.
 

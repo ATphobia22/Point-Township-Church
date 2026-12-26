@@ -13,6 +13,12 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      pages_ready: ${{ steps.pages.outcome == 'success' }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -105,27 +111,34 @@ jobs:
           rm -rf _site
           mkdir -p _site/assets _site/content _site/data
           cp index.html bible.html prayer.html testimonies.html media.html \
-             resources.html quizzing.html offline.html manifest.webmanifest service-worker.js _site/
+             resources.html quizzing.html history.html offline.html manifest.webmanifest service-worker.js _site/
           cp assets/church-icon.svg assets/quizzing-core.js assets/quizzing-questions.js _site/assets/
           cp content/site-content.public.json _site/content/
           cp data/church.sqlite _site/data/
           find assets/church-gallery assets/sermon-media -type f ! -name 'README.md' \
             -exec cp --parents {} _site/ \;
-          test -s _site/index.html && test -s _site/quizzing.html && test -s _site/data/church.sqlite
+          test -s _site/index.html && test -s _site/quizzing.html && test -s _site/history.html && test -s _site/data/church.sqlite
           test ! -e _site/point-township-church-github-pages.zip
           test ! -e _site/content/site-content.json
           test ! -e _site/content/pastor-welcome-draft.md
           find _site -type f | sort
       - name: Configure Pages
+        id: pages
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        continue-on-error: true
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Note when GitHub Pages is unavailable
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && steps.pages.outcome != 'success'
+        run: echo "::notice::GitHub Pages is not available for this private repository, so this push was validated but not published there. The public site is https://point-township-church.atphobia22.workers.dev/"
       - name: Upload Pages artifact
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && steps.pages.outcome == 'success'
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
   deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.build.outputs.pages_ready == 'true'
     permissions:
       contents: read
       pages: write

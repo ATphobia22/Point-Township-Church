@@ -9,6 +9,7 @@ const testimonies = read("testimonies.html");
 const media = read("media.html");
 const resources = read("resources.html");
 const quizzing = read("quizzing.html");
+const history = read("history.html");
 const serviceWorker = read("service-worker.js");
 const manifest = JSON.parse(read("manifest.webmanifest"));
 const cms = JSON.parse(read("content/site-content.json"));
@@ -99,7 +100,8 @@ for (const item of cms.testimonies) {
 
 for (const [path, html] of [
   ["index.html", index], ["bible.html", bible], ["prayer.html", prayer], ["quizzing.html", quizzing],
-  ["testimonies.html", testimonies], ["media.html", media], ["resources.html", resources], ["offline.html", read("offline.html")]
+  ["testimonies.html", testimonies], ["media.html", media], ["resources.html", resources],
+  ["history.html", history], ["offline.html", read("offline.html")]
 ]) {
   const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].map(match => match[1]).filter(script => script.trim());
   for (const script of scripts) new Function(script);
@@ -108,7 +110,7 @@ for (const [path, html] of [
 new Function(serviceWorker);
 assert.ok(manifest.start_url === "./" && manifest.scope === "./" && manifest.display === "standalone", "PWA manifest must have a valid project-scoped standalone configuration.");
 assert.ok(serviceWorker.includes("api.getbible.net") && serviceWorker.includes("church.sqlite"), "Service worker must cache the Bible API and church database.");
-assert.ok(serviceWorker.includes("./testimonies.html") && serviceWorker.includes("./media.html") && serviceWorker.includes("./resources.html") && serviceWorker.includes("./quizzing.html"), "Service worker must precache the church pages.");
+assert.ok(serviceWorker.includes("./testimonies.html") && serviceWorker.includes("./media.html") && serviceWorker.includes("./resources.html") && serviceWorker.includes("./quizzing.html") && serviceWorker.includes("./history.html"), "Service worker must precache the church pages.");
 assert.ok(existsSync("scripts/prepare-church-media.sh"), "The FFmpeg media preparation utility must exist.");
 assert.ok(existsSync("data/church.sqlite") && statSync("data/church.sqlite").size > 1000, "CI must build the deployable SQLite content database.");
 
@@ -123,7 +125,7 @@ for (const [path, html] of [["index.html", index], ["quizzing.html", quizzing], 
   assert.ok(!html.includes('content/site-content.json"') && !html.includes("content/site-content.json)"), path + " must use filtered public content, not raw CMS JSON.");
 }
 // Local link/asset existence + no-giving on every page + SW precache targets exist
-const allPages = { "index.html": index, "bible.html": bible, "prayer.html": prayer, "testimonies.html": testimonies, "media.html": media, "resources.html": resources, "quizzing.html": quizzing, "offline.html": read("offline.html") };
+const allPages = { "index.html": index, "bible.html": bible, "prayer.html": prayer, "testimonies.html": testimonies, "media.html": media, "resources.html": resources, "quizzing.html": quizzing, "history.html": history, "offline.html": read("offline.html") };
 for (const [path, html] of Object.entries(allPages)) {
   assert.ok(!html.includes('id="giving"') && !html.includes('href="#giving"'), path + " must not contain a giving section.");
   for (const m of html.matchAll(/(?:href|src)="([^"#]+)"/g)) {
