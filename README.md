@@ -1,15 +1,24 @@
-# Point Township Church of the Nazarene — Church Website
+# Point Township Church of the Nazarene — "The Point of Grace"
 
-A warm, accessible, mobile-first website for **Point Township Church of the
-Nazarene** in Mount Vernon, Indiana — built for every generation of the church
+God First. A warm, accessible, mobile-first website for **Point Township
+Church of the Nazarene** in Mount Vernon, Indiana — organized in 1933 and
+still gathering at two campuses — built for every generation of the church
 family: seniors, parents, teens, children with their families, neighbors, and
-first-time visitors.
+first-time visitors. You're welcome here.
 
 **Live site:** https://point-township-church.atphobia22.workers.dev/
+**Look Back (church history):**
+https://point-township-church.atphobia22.workers.dev/history
 **Repository:** https://github.com/ATphobia22/Point-Township-Church
 **Church:** 12611 Bonebank Road, Mount Vernon, IN 47620 · (812) 838-5182
 **Beyond the Walls ministry:** 424 Vine Street, Mount Vernon, IN 47620
 (please confirm off-site gathering times by phone)
+**Lead pastor:** Pastor Bryan Thompson (installed 2020-02-02)
+
+A redesigned "Lighthouse for the Church" edition is in preview at
+https://lighthouse-church.atphobia22.workers.dev/ — preview only, not the
+canonical site, until it is promoted. The live site above is the one to
+share.
 
 Published Sunday schedule: Sunday School 9:00 a.m. · Worship 9:45 a.m.
 Please call (812) 838-5182 to confirm before your visit, especially around
@@ -39,9 +48,9 @@ holidays and special services.
 - **Ministry volunteers and leaders** — District and denominational resources
   (NDI discipleship, NMI missions, NYI youth), Bible-study materials, and a
   clear content-approval process so public information stays accurate.
-- **Church administrators/editors** — A simple Pages CMS editor (below) to
-  update events, sermons, photos, and approved announcements without touching
-  code, with approval gates that keep unconfirmed items off the public site.
+- **Church administrators/editors** — Approval-gated content updates (below):
+  events, sermons, photos, and announcements publish only after church
+  approval, with an updates Worker keeping live links and events current.
 
 ## How to use the website, page by page
 
@@ -55,6 +64,19 @@ images are supplied), planning a visit, and contact details. Events, sermons,
 photos, and any pastor welcome appear only after church approval — if a
 section says "coming soon" or "no confirmed events yet," that is the honest
 state, not a bug.
+
+### Look Back — our history (`/history`)
+"God has been faithful in Point Township." An era-labeled timeline from the
+church's organization in 1933 (founding-era minister Irene Stettler Robison,
+reported), through Rev. Dallas Robinson (senior pastor to about 2005), Troy
+DeKemper (Associate 1997–2005, Senior 2005–2019), and Pastor Bryan Thompson
+(Beyond the Walls from 2010; installed lead pastor 2020-02-02), with
+Then & Now cards, ministries that grew (Beyond the Walls, Feeding Our
+Future, the March 2018 Red Cross flood shelter, the March 2021
+gym-to-sanctuary conversion), and an honest gap card for 1953–1997 inviting
+memories. Historical items are labeled with their era and sourced; nothing
+historical is presented as current. The "You're welcome here" photo is the
+Bonebank Road sanctuary with its cross.
 
 ### Bible reader (`bible.html`)
 Read the King James Version online: choose any of the 66 books and a chapter,
@@ -137,14 +159,25 @@ pretending otherwise.
 - **Honest labels.** Draft/unverified items are labeled as such or withheld;
   missing information is shown as unavailable, never invented.
 
-## For church editors: updating content (Pages CMS)
+## For church editors: updating content
 
-Authorized editors update `content/site-content.json` through
-[Pages CMS](https://app.pagescms.org/): sign in with a GitHub account that
-has repository access, install/authorize the Pages CMS GitHub App for this
-repository, and open **ATphobia22/Point-Township-Church**. Invite only
-designated church administrators; GitHub repository permissions are the
-access boundary.
+Content lives in `content/site-content.json` and reaches the public site
+only through the approval/consent filter that generates
+`content/site-content.public.json` — raw drafts are never served on the
+live site. A Pages CMS editor is configured in this repository
+(`.pages.yml`) but **not activated**; activation requires the repository
+owner to sign in at [Pages CMS](https://app.pagescms.org/) and authorize
+its GitHub App for this repository only. Until then, updates are made by
+the repository owner.
+
+An updates Worker
+(https://point-township-church-updates.atphobia22.workers.dev, code in
+`workers/church-updates/`) serves `/api/events`, `/api/sermons`,
+`/api/content`, and `/api/live` from the same approval-filtered content.
+Its automation is deliberately narrow: fetch the Facebook Live URL, remove
+live URLs older than 90 days, update events, and remove each event the day
+after its date. Admin updates are token-gated; secrets live only as
+encrypted Worker secrets, never in this repository.
 
 Editor rules that keep the site trustworthy:
 - Events appear only when `status` is `published` **and**
@@ -159,9 +192,9 @@ Editor rules that keep the site trustworthy:
 - Facebook videos: use exact public permalinks; leave `metadata_verified`
   off until title/date are confirmed. A specific public Live video URL in
   `facebook_live_video_url` enables the embedded player.
-- Saving in Pages CMS commits to GitHub; the deployment workflow validates
-  and publishes automatically (below). If validation fails, the live site
-  keeps serving the previous good version.
+- Saving a content change commits to GitHub; validation runs in CI and the
+  approved staging is deployed to Cloudflare (below). If validation fails,
+  the live site keeps serving the previous good version.
 
 Church-owned photos go under `assets/church-gallery/` with accurate captions
 and alt text. Approved sermon recordings can be prepared locally with
@@ -173,8 +206,10 @@ and alt text. Approved sermon recordings can be prepared locally with
 Static site, no framework or package manager. Pages are hand-written
 HTML/CSS/JavaScript; a Python script builds a read-only public SQLite
 catalogue (`data/church.sqlite`) and a filtered public content file
-(`content/site-content.public.json`) from the CMS source. GitHub Pages serves
-only staged website files — never the whole repository.
+(`content/site-content.public.json`) from the content source. The live site
+runs on **Cloudflare Workers Static Assets** (free tier) and serves only the
+approved staged website files — never the whole repository, and never raw
+unapproved content.
 
 Preview locally (build first so the database and public content exist):
 
@@ -194,11 +229,14 @@ node scripts/test_quizzing.mjs         # quiz selection/scoring/storage tests
 bash -n scripts/prepare-church-media.sh
 ```
 
-Deployment: `.github/workflows/deploy.yml` validates, stages only site files
-into `_site`, and deploys to GitHub Pages on pushes to `main` (Settings →
-Pages → Source: **GitHub Actions**). Pull requests run validation without
-deploying. The generated database and public JSON are build artifacts and are
-not committed.
+Deployment: the approved `_site` staging (site pages, manifest/service
+worker, quizzing assets, approved photos, generated public JSON/SQLite) is
+deployed to Cloudflare Workers Static Assets; the updates Worker in
+`workers/church-updates/` deploys separately. Auto-redeploy on content
+commits awaits the owner authorizing the Cloudflare GitHub App for this
+repository; until then redeploys are manual after content changes. The
+legacy GitHub Pages workflow no longer publishes the site. The generated
+database and public JSON are build artifacts and are not committed.
 
 Key documents:
 - [`docs/audit-and-content-register.md`](docs/audit-and-content-register.md) —
@@ -219,15 +257,13 @@ Key documents:
 
 ## Honest limitations and awaiting-approval items
 
-- Pastor welcome and the Christmas Eve service (Dec 24, 6:00 p.m., Beyond
-  the Walls) were approved/verified by Anthony Tucker on December 19, 2026
-  and are published. The six church-supplied Facebook videos were verified
-  that day (titles/dates observed via Facebook; one duplicate link is held
-  unpublished), five verified Live teachings form the sermon library, and
-  the most recent verified Live replay is embedded as the Live video.
-  Gallery and testimonies remain empty: publishing is approved, but the
-  photos (with consent) and testimony texts (with consent) themselves must
-  still be supplied — approval is not content, and none was invented.
+- Pastor Bryan Thompson's welcome is approved and published. The
+  Christmas Eve service (Dec 24, 2026, 6:00–7:30 p.m., Beyond the Walls)
+  was approved, published, and verified live that day. Five verified
+  Facebook Live teachings form the sermon library. Gallery and testimonies
+  beyond the published church photos remain consent-gated: additional
+  photos and testimony texts must be supplied with consent — approval is
+  not content, and none was invented.
 - Quizzing: NYI/Foundry materials state the 2011 NIV while Study the Word
   has listed the 1984 NIV; district calendar Teen Quiz dates for 2026–27
   are noted on the quizzing page. Written Southwest Indiana District
@@ -239,13 +275,27 @@ Key documents:
   sections stay empty until additional consented photos and stories are
   supplied. PNG app icons and a vendored offline database library remain
   follow-ups (see the audit doc).
-- GitHub Pages cannot publish this private repository on the current plan.
-  Pushes are still validated in Actions. The public site is the Cloudflare
-  deployment at the live URL above.
+- The canonical public site is the Cloudflare deployment at the live URL
+  above. The old GitHub Pages address
+  (atphobia22.github.io/Point-Township-Church) is not the share link.
+- The Lighthouse redesign remains a preview until the owner promotes it;
+  share the production site, not the preview.
+- Look Back history wording awaits pastor verification; the 1953–1997
+  pastor succession and the old nazarene.ch staff page remain unavailable
+  from online sources and are labeled as such, never filled in.
 - Worship times, ministry schedules, and off-site gatherings should be
   reconfirmed with church leadership before being changed or announced.
 
+## Contributing
+
+This repository is maintained by its owner; only the owner can edit it.
+Suggestions and corrections are welcome as issues. Content changes follow
+the approval/consent rules above — unapproved drafts, private prayer
+requests, pastoral-care notes, and unconsented photos or stories never
+belong in this repository.
+
 ## License
 
-See [`LICENSE`](LICENSE). Church content, photographs, recordings, and
-third-party resources remain the property of their respective owners.
+See [`LICENSE`](LICENSE) (MIT for the site code). Church content,
+photographs, recordings, and third-party resources remain the property of
+their respective owners.
